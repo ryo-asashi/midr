@@ -42,7 +42,7 @@ library(ggplot2)
 library(patchwork)
 library(ranger)
 theme_set(theme_monograph())
-midr_options(qualitative = "ukiyoe")
+midr_options(qualitative = "ukiyoe", diverging = "azurerose")
 data("Boston", package = "ISLR2")
 set.seed(42)
 idx <- sample(nrow(Boston), nrow(Boston) * 0.75)
@@ -105,7 +105,7 @@ are supported in **midr** starting from version 0.7.0.
 ``` r
 
 par_monograph(mar = rep(0, 4))
-persp(mid, "lstat*dis", theta =135, theme = "steps")
+persp(mid, "lstat*dis", theta =135, theme = "azurerose")
 ```
 
 ![](reference/figures/README-persp-1.png)

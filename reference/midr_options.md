@@ -58,7 +58,7 @@ midr_options()
 #> [1] "hcl"
 #> 
 #> $registry
-#> <environment: 0x564d02536ff0>
+#> <environment: 0x5878bb9c05b8>
 #> 
 #> $sequential
 #> [1] "bluescale"

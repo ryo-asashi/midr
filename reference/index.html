@@ -59,7 +59,7 @@ img {
     <div class="section level2">
       <h2 id="fit-mid-models">Fit MID Models<a class="anchor" aria-label="anchor" href="#fit-mid-models"></a></h2>
 
-
+      <div class="section-desc"><p>Construct a global surrogate MID model and inspect or visualize its components.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -74,7 +74,7 @@ img {
         <dd>Fit MID Models</dd>
       </dl></div><div class="section level2">
 
-      <h3 id="methods">Methods<a class="anchor" aria-label="anchor" href="#methods"></a></h3>
+      <h3 id="visualization">Visualization<a class="anchor" aria-label="anchor" href="#visualization"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -102,20 +102,22 @@ img {
 
         </dt>
         <dd>Perspective Plots of MID Component Functions</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="prediction-inspection">Prediction &amp; Inspection<a class="anchor" aria-label="anchor" href="#prediction-inspection"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="predict.mid.html">predict(<i>&lt;mid&gt;</i>)</a></code> <code><a href="predict.mid.html">predict(<i>&lt;mids&gt;</i>)</a></code>
 
         </dt>
         <dd>Predict Method for Fitted MID Models</dd>
-
-        <dt>
-
-          <code><a href="print.mid.html">print(<i>&lt;mid&gt;</i>)</a></code> <code><a href="print.mid.html">print(<i>&lt;mids&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Print MID Models</dd>
 
         <dt>
 
@@ -130,48 +132,28 @@ img {
 
         </dt>
         <dd>Extract Submodels and Coefficients from MID Models</dd>
-      </dl></div><div class="section level2">
-      <h2 id="combine-mid-objects">Combine MID Objects<a class="anchor" aria-label="anchor" href="#combine-mid-objects"></a></h2>
-
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="midlist.html">midlist()</a></code> <code><a href="midlist.html">as.midlist()</a></code>
-
-        </dt>
-        <dd>Combine MID Objects</dd>
-      </dl></div><div class="section level2">
-
-      <h3 id="methods-1">Methods<a class="anchor" aria-label="anchor" href="#methods-1"></a></h3>
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="extract.midlist.html">`[`(<i>&lt;midlist&gt;</i>)</a></code> <code><a href="extract.midlist.html">`[`(<i>&lt;midrib&gt;</i>)</a></code> <code><a href="extract.midlist.html">`[[`(<i>&lt;midrib&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Subset MID Collection Objects</dd>
 
         <dt>
 
-          <code><a href="labels.midlist.html">labels(<i>&lt;midlist&gt;</i>)</a></code> <code><a href="labels.midlist.html">labels(<i>&lt;midrib&gt;</i>)</a></code> <code><a href="labels.midlist.html">`labels&lt;-`()</a></code>
+          <code><a href="labels.mid.html">labels(<i>&lt;mid&gt;</i>)</a></code> <code><a href="labels.mid.html">labels(<i>&lt;midimp&gt;</i>)</a></code> <code><a href="labels.mid.html">labels(<i>&lt;midbrk&gt;</i>)</a></code> <code><a href="labels.mid.html">labels(<i>&lt;midcon&gt;</i>)</a></code>
 
         </dt>
-        <dd>Label MID Collection Objects</dd>
-      </dl></div><div class="section level2">
-      <h2 id="term-or-variable-importance">Term or Variable Importance<a class="anchor" aria-label="anchor" href="#term-or-variable-importance"></a></h2>
+        <dd>Extract and Filter Term Labels</dd>
 
+        <dt>
+
+          <code><a href="print.mid.html">print(<i>&lt;mid&gt;</i>)</a></code> <code><a href="print.mid.html">print(<i>&lt;mids&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print MID Models</dd>
+      </dl></div><div class="section level2">
+      <h2 id="post-hoc-explanations">Post-hoc Explanations<a class="anchor" aria-label="anchor" href="#post-hoc-explanations"></a></h2>
+
+      <div class="section-desc"><p>Evaluate feature importance, local prediction breakdowns, and conditional expectations.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="term-and-variable-importance">Term and Variable Importance<a class="anchor" aria-label="anchor" href="#term-and-variable-importance"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -185,17 +167,8 @@ img {
 
         </dt>
         <dd>Evaluate Term and Variable Importance</dd>
-      </dl></div><div class="section level2">
 
-      <h3 id="methods-2">Methods<a class="anchor" aria-label="anchor" href="#methods-2"></a></h3>
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
+        <dt>
 
           <code><a href="plot.midimp.html">plot(<i>&lt;midimp&gt;</i>)</a></code> <code><a href="plot.midimp.html">ggmid(<i>&lt;midimp&gt;</i>)</a></code>
 
@@ -209,8 +182,8 @@ img {
         </dt>
         <dd>Compare Term and Variable Importance Across Models</dd>
       </dl></div><div class="section level2">
-      <h2 id="prediction-breakdowns">Prediction Breakdowns<a class="anchor" aria-label="anchor" href="#prediction-breakdowns"></a></h2>
 
+      <h3 id="prediction-breakdowns">Prediction Breakdowns<a class="anchor" aria-label="anchor" href="#prediction-breakdowns"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -224,17 +197,8 @@ img {
 
         </dt>
         <dd>Evaluate Prediction Breakdowns</dd>
-      </dl></div><div class="section level2">
 
-      <h3 id="methods-3">Methods<a class="anchor" aria-label="anchor" href="#methods-3"></a></h3>
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
+        <dt>
 
           <code><a href="plot.midbrk.html">plot(<i>&lt;midbrk&gt;</i>)</a></code> <code><a href="plot.midbrk.html">ggmid(<i>&lt;midbrk&gt;</i>)</a></code>
 
@@ -248,8 +212,8 @@ img {
         </dt>
         <dd>Compare Prediction Breakdowns Across Models</dd>
       </dl></div><div class="section level2">
-      <h2 id="conditional-expectations">Conditional Expectations<a class="anchor" aria-label="anchor" href="#conditional-expectations"></a></h2>
 
+      <h3 id="conditional-expectations-ice-">Conditional Expectations (ICE)<a class="anchor" aria-label="anchor" href="#conditional-expectations-ice-"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -263,17 +227,8 @@ img {
 
         </dt>
         <dd>Evaluate Conditional Expectations</dd>
-      </dl></div><div class="section level2">
 
-      <h3 id="methods-4">Methods<a class="anchor" aria-label="anchor" href="#methods-4"></a></h3>
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
+        <dt>
 
           <code><a href="plot.midcon.html">plot(<i>&lt;midcon&gt;</i>)</a></code> <code><a href="plot.midcon.html">ggmid(<i>&lt;midcon&gt;</i>)</a></code>
 
@@ -287,9 +242,9 @@ img {
         </dt>
         <dd>Compare Conditional Expectations Across Models</dd>
       </dl></div><div class="section level2">
-      <h2 id="other-functions">Other Functions<a class="anchor" aria-label="anchor" href="#other-functions"></a></h2>
+      <h2 id="collections">Collections<a class="anchor" aria-label="anchor" href="#collections"></a></h2>
 
-
+      <div class="section-desc"><p>Bundle and manage multiple MID models or evaluation results.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -298,28 +253,28 @@ img {
 
       <dl><dt>
 
-          <code><a href="get_yhat.html">get_yhat()</a></code>
+          <code><a href="midlist.html">midlist()</a></code> <code><a href="midlist.html">as.midlist()</a></code>
 
         </dt>
-        <dd>Wrapper Prediction Function</dd>
+        <dd>Combine MID Objects</dd>
 
         <dt>
 
-          <code><a href="make_link.html">make_link()</a></code>
+          <code><a href="extract.midlist.html">`[`(<i>&lt;midlist&gt;</i>)</a></code> <code><a href="extract.midlist.html">`[`(<i>&lt;midrib&gt;</i>)</a></code> <code><a href="extract.midlist.html">`[[`(<i>&lt;midrib&gt;</i>)</a></code>
 
         </dt>
-        <dd>Extended Parametric Link Functions</dd>
+        <dd>Subset MID Collection Objects</dd>
 
         <dt>
 
-          <code><a href="make_encoder.html">make_encoder()</a></code> <code><a href="make_encoder.html">encode()</a></code>
+          <code><a href="labels.midlist.html">labels(<i>&lt;midlist&gt;</i>)</a></code> <code><a href="labels.midlist.html">labels(<i>&lt;midrib&gt;</i>)</a></code> <code><a href="labels.midlist.html">`labels&lt;-`()</a></code>
 
         </dt>
-        <dd>Create Variable Encoders and Encode Data</dd>
+        <dd>Label MID Collection Objects</dd>
       </dl></div><div class="section level2">
+      <h2 id="themes-options">Themes &amp; Options<a class="anchor" aria-label="anchor" href="#themes-options"></a></h2>
 
-      <h3 id="miscellaneous">Miscellaneous<a class="anchor" aria-label="anchor" href="#miscellaneous"></a></h3>
-
+      <div class="section-desc"><p>Customize monograph visual styles and package-wide defaults.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -346,6 +301,36 @@ img {
 
         </dt>
         <dd>Set or Get Global Options for midr</dd>
+      </dl></div><div class="section level2">
+      <h2 id="extending-utilities">Extending &amp; Utilities<a class="anchor" aria-label="anchor" href="#extending-utilities"></a></h2>
+
+      <div class="section-desc"><p>Low-level helpers for custom prediction wrappers, links, and encoders.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="get_yhat.html">get_yhat()</a></code>
+
+        </dt>
+        <dd>Wrapper Prediction Function</dd>
+
+        <dt>
+
+          <code><a href="make_link.html">make_link()</a></code>
+
+        </dt>
+        <dd>Extended Parametric Link Functions</dd>
+
+        <dt>
+
+          <code><a href="make_encoder.html">make_encoder()</a></code> <code><a href="make_encoder.html">encode()</a></code>
+
+        </dt>
+        <dd>Create Variable Encoders and Encode Data</dd>
       </dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
