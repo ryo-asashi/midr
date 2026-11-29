@@ -67,52 +67,56 @@ navbar:
 
 reference:
 - title: Fit MID Models
+  desc: Construct a global surrogate MID model and inspect or visualize its components.
   contents:
   - interpret
-- subtitle: Methods
+- subtitle: Visualization
   contents:
   - plot.mid
   - plot.mids
   - persp.mid
+- subtitle: Prediction & Inspection
+  contents:
   - predict.mid
-  - print.mid
   - summary.mid
   - subset.mid
-- title: Combine MID Objects
-  contents:
-  - midlist
-- subtitle: Methods
-  contents:
-  - extract.midlist
-  - labels.midlist
-- title: Term or Variable Importance
+  - labels.mid
+  - print.mid
+
+- title: Post-hoc Explanations
+  desc: Evaluate feature importance, local prediction breakdowns, and conditional expectations.
+- subtitle: Term and Variable Importance
   contents:
   - eval_importance
-- subtitle: Methods
-  contents:
   - plot.midimp
   - plot.midimps
-- title: Prediction Breakdowns
+- subtitle: Prediction Breakdowns
   contents:
   - eval_breakdown
-- subtitle: Methods
-  contents:
   - plot.midbrk
   - plot.midbrks
-- title: Conditional Expectations
+- subtitle: Conditional Expectations (ICE)
   contents:
   - eval_conditional
-- subtitle: Methods
-  contents:
   - plot.midcon
   - plot.midcons
-- title: Other Functions
+
+- title: Collections
+  desc: Bundle and manage multiple MID models or evaluation results.
   contents:
-  - get_yhat
-  - make_link
-  - make_encoder
-- subtitle: Miscellaneous
+  - midlist
+  - labels.midlist
+
+- title: Themes & Options
+  desc: Customize monograph visual styles and package-wide defaults.
   contents:
   - theme_monograph
   - par_monograph
   - midr_options
+
+- title: Extending & Utilities
+  desc: Low-level helpers for custom prediction wrappers, links, and encoders.
+  contents:
+  - get_yhat
+  - make_link
+  - make_encoder

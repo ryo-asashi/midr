@@ -424,11 +424,64 @@ getCall.midrib <- function(object, ...) {
 }
 
 
-#' @exportS3Method base::labels
+#' Extract and Filter Term Labels
 #'
-labels.mid <- function(object, ...) {
-  get_labels(filter_terms(object, ...))
+#' @description
+#' S3 methods for \code{\link[base]{labels}()} to extract and optionally filter
+#' model term labels from a fitted \code{"mid"} object or post-hoc evaluation
+#' objects (\code{"midimp"}, \code{"midbrk"}, \code{"midcon"}).
+#'
+#' @details
+#' These methods return the term labels stored in \code{object}, making it easy
+#' to pass subsets of term labels directly to \code{\link{plot.mid}()},
+#' \code{\link{ggmid}()}, or \code{\link{subset.mid}()}.
+#' Filtering arguments (\code{require}, \code{remove}, \code{order}) can be
+#' combined to select specific main effects or interactions.
+#'
+#' @param object a \code{"mid"}, \code{"midimp"}, \code{"midbrk"}, or \code{"midcon"} object.
+#' @param require optional character vector of variable names; only terms involving at least one of these variables are retained.
+#' @param remove optional character vector of variable names; terms involving any of these variables are excluded.
+#' @param order optional integer vector specifying term orders to keep (e.g., \code{1L} for main effects only, \code{2L} for interactions only).
+#' @param ... additional filtering arguments passed to the internal term filter.
+#'
+#' @returns
+#' A character vector of matching term labels.
+#'
+#' @seealso \code{\link{labels.midlist}}, \code{\link{subset.mid}}
+#'
+#' @examples
+#' mid <- interpret(Ozone ~ (Wind + Temp + Solar.R)^2, data = airquality, lambda = 0.5)
+#'
+#' # Extract all term labels, or only main effects
+#' labels(mid)
+#' labels(mid, order = 1L)
+#'
+#' # Filter terms involving "Wind" and plot their importance
+#' imp <- eval_importance(mid)
+#' plot(imp, terms = labels(imp, require = "Wind"))
+#' @exportS3Method base::labels
+labels.mid <- function(
+    object, require = NULL, remove = NULL, order = NULL, ...
+) {
+  get_labels(filter_terms(
+    object, require = require, remove = remove, order = order, ...
+  ))
 }
+
+
+#' @rdname labels.mid
+#' @exportS3Method base::labels
+labels.midimp <- labels.mid
+
+
+#' @rdname labels.mid
+#' @exportS3Method base::labels
+labels.midbrk <- labels.mid
+
+
+#' @rdname labels.mid
+#' @exportS3Method base::labels
+labels.midcon <- labels.mid
 
 
 resolve_terms_arg <- function(x, terms, env = parent.frame()) {
