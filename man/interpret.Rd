@@ -171,6 +171,7 @@ The \code{...} argument can be used to pass several advanced fitting options:
   \item{save.memory}{an integer (0, 1, or 2) specifying the memory-saving level. Higher values reduce memory usage at the cost of increased computation time.}
   \item{weighted.norm}{logical. If \code{TRUE}, the columns of the design matrix are normalized by the square root of their weighted sum. This is required to ensure the minimum-norm least squares solution obtained by appropriate methods (i.e., \code{4} or \code{5}) of \code{fastLmPure()} is the minimum-norm solution in a \emph{weighted} sense.}
   \item{weighted.encoding}{logical. If \code{TRUE}, sample weights are used during the encoding process (e.g., for calculating quantiles to determine knots).}
+  \item{centering}{a character string specifying the centering constraint formulation for interaction terms. Can be \code{"orthogonal"} (default) for exact sample-level orthogonality against the marginal interaction basis, or \code{"nodal"} for knot-wise slice centering.}
 }
 }
 

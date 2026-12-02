@@ -301,7 +301,7 @@ prepare_metadata <- function(
 
 build_design_matrix <- function(
     x, y, weights, meta, fit.intercept, mode, lambda, kappa,
-    weighted.norm, penalize.edges
+    weighted.norm, penalize.edges, centering
 ) {
   n <- nrow(x)
   ntargets <- ncol(y)
@@ -363,26 +363,41 @@ build_design_matrix <- function(
       idx1 <- rep(seq_len(nval[1L]), times = nval[2L])[vfil]
       idx2 <- rep(seq_len(nval[2L]), each = nval[1L])[vfil]
       Xsub <- mat1[, idx1, drop = FALSE] * mat2[, idx2, drop = FALSE]
-      mat1 <- mat2 <- NULL
-      X[seq_len(n), cols[vfil]] <- if (weighted.norm) {
+      X_block <- if (weighted.norm) {
         sweep(Xsub, 2L, sqrt(delt[cols[vfil]]), "/") * rw
       } else {
         Xsub * rw
       }
+      X[seq_len(n), cols[vfil]] <- X_block
       Xsub <- NULL
-      for (j in seq_len(meta$plen[i])) {
-        m <- cols[j]
-        if (vnil[m]) next
-        posn <- c((j - 1L) %% nval[1L] + 1L, (j - 1L) %/% nval[1L] + 1L)
-        cval <- if (weighted.norm) sqrt(delt[m]) else delt[m]
+      if (centering == "orthogonal") {
+        C1 <- crossprod(mat1 * rw, X_block)
+        C2 <- crossprod(mat2 * rw, X_block)
+        rows1 <- offs + seq_len(nval[1L])
+        rows2 <- offs + nval[1L] + seq_len(nval[2L])
         if (mode == 1L) {
-          X[offs + n + nreg + posn[1L], m] <- cval * rk
-          X[offs + n + nreg + nval[1L] + posn[2L], m] <- cval * rk
+          X[n + nreg + rows1, cols[vfil]] <- C1 * rk
+          X[n + nreg + rows2, cols[vfil]] <- C2 * rk
         } else {
-          M[offs + posn[1L], m] <- cval
-          M[offs + nval[1L] + posn[2L], m] <- cval
+          M[rows1, cols[vfil]] <- C1
+          M[rows2, cols[vfil]] <- C2
+        }
+      } else {
+        for (j in seq_len(meta$plen[i])) {
+          m <- cols[j]
+          if (vnil[m]) next
+          posn <- c((j - 1L) %% nval[1L] + 1L, (j - 1L) %/% nval[1L] + 1L)
+          cval <- if (weighted.norm) sqrt(delt[m]) else delt[m]
+          if (mode == 1L) {
+            X[offs + n + nreg + posn[1L], m] <- cval * rk
+            X[offs + n + nreg + nval[1L] + posn[2L], m] <- cval * rk
+          } else {
+            M[offs + posn[1L], m] <- cval
+            M[offs + nval[1L] + posn[2L], m] <- cval
+          }
         }
       }
+      mat1 <- mat2 <- X_block <- NULL
     }
     offs <- offs + nval[1L] + nval[2L]
   }

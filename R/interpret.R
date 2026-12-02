@@ -33,6 +33,7 @@
 #'   \item{save.memory}{an integer (0, 1, or 2) specifying the memory-saving level. Higher values reduce memory usage at the cost of increased computation time.}
 #'   \item{weighted.norm}{logical. If \code{TRUE}, the columns of the design matrix are normalized by the square root of their weighted sum. This is required to ensure the minimum-norm least squares solution obtained by appropriate methods (i.e., \code{4} or \code{5}) of \code{fastLmPure()} is the minimum-norm solution in a \emph{weighted} sense.}
 #'   \item{weighted.encoding}{logical. If \code{TRUE}, sample weights are used during the encoding process (e.g., for calculating quantiles to determine knots).}
+#'   \item{centering}{a character string specifying the centering constraint formulation for interaction terms. Can be \code{"orthogonal"} (default) for exact sample-level orthogonality against the marginal interaction basis, or \code{"nodal"} for knot-wise slice centering.}
 #' }
 #'
 #' @param object a fitted model object to be interpreted.
@@ -154,6 +155,7 @@ interpret.default <- function(
   weighted.norm <- dots$weighted.norm %||% singular.ok
   weighted.encoding <- dots$weighted.encoding %||% FALSE
   penalize.edges <- !isFALSE(dots$penalize.edges)
+  centering <- match.arg(dots$centering %||% "orthogonal", c("nodal", "orthogonal"))
 
   if (!is.null(object) && is.null(x)) {
     x <- try(model_data(object, env = parent.frame()), silent = TRUE)
@@ -213,7 +215,8 @@ interpret.default <- function(
     lambda = lambda,
     kappa = kappa,
     weighted.norm = weighted.norm,
-    penalize.edges = penalize.edges
+    penalize.edges = penalize.edges,
+    centering = centering
   )
 
   if (!is.null(max.nelements) && meta$nelements > max.nelements / 10) {
