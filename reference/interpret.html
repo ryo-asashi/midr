@@ -334,6 +334,9 @@ In cases where the least-squares solution is still not unique due to collinearit
   <dt>weighted.encoding</dt>
 <dd><p>logical. If <code>TRUE</code>, sample weights are used during the encoding process (e.g., for calculating quantiles to determine knots).</p></dd>
 
+  <dt>centering</dt>
+<dd><p>a character string specifying the centering constraint formulation for interaction terms. Can be <code>"orthogonal"</code> (default) for exact sample-level orthogonality against the marginal interaction basis, or <code>"nodal"</code> for knot-wise slice centering.</p></dd>
+
 
 </dl></div>
     <div class="section level2">

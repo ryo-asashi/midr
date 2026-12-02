@@ -114,6 +114,7 @@ data(airquality, package = "datasets")
 aq <- na.omit(airquality)
 mid <- interpret(Ozone ~ (Solar.R + Wind + Temp)^2, data = aq, lambda = 0.5)
 #> 'model' not passed: response variable in 'data' is used
+#> not strictly centered: max absolute average effect = 1.22731e-07
 
 eval_importance(mid)
 #> 
@@ -123,12 +124,12 @@ eval_importance(mid)
 #> 
 #> Importance:
 #>           term importance order
-#> 1         Temp   13.22779     1
-#> 2         Wind   11.03303     1
-#> 3      Solar.R    5.93010     1
-#> 4 Solar.R:Wind    1.17039     2
-#> 5 Solar.R:Temp    0.98962     2
-#> 6    Wind:Temp    0.59487     2
+#> 1         Temp   13.36052     1
+#> 2         Wind   11.03281     1
+#> 3      Solar.R    5.96447     1
+#> 4 Solar.R:Wind    0.85352     2
+#> 5 Solar.R:Temp    0.57777     2
+#> 6    Wind:Temp    0.45307     2
 eval_importance(mid, by = "variable", measure = "rmse")
 #> 
 #> MID Importance based on 111 Observations
@@ -137,7 +138,7 @@ eval_importance(mid, by = "variable", measure = "rmse")
 #> 
 #> Importance:
 #>      term importance
-#> 1    Temp     15.354
-#> 2    Wind     15.066
-#> 3 Solar.R      7.200
+#> 1    Temp    15.4671
+#> 2    Wind    15.0454
+#> 3 Solar.R     7.2001
 ```

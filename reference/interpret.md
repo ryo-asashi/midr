@@ -389,6 +389,13 @@ The `...` argument can be used to pass several advanced fitting options:
   logical. If `TRUE`, sample weights are used during the encoding
   process (e.g., for calculating quantiles to determine knots).
 
+- centering:
+
+  a character string specifying the centering constraint formulation for
+  interaction terms. Can be `"orthogonal"` (default) for exact
+  sample-level orthogonality against the marginal interaction basis, or
+  `"nodal"` for knot-wise slice centering.
+
 ## References
 
 Asashiba R, Kozuma R, Iwasawa H (2025). “midr: Learning from Black-Box

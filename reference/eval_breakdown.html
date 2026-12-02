@@ -162,45 +162,45 @@ breakdowns across observations.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Intercept: 20.091</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Prediction: 32.598</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Prediction: 32.603</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Breakdown of Effects:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     term     effect order</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     wt  6.1942339     1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     hp  6.1633548     1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    cyl  0.1606907     1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  wt:hp -0.0084929     2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 hp:cyl -0.0016391     2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 wt:cyl -0.0010518     2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     term      effect order</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     wt  6.19808601     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     hp  6.16098316     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    cyl  0.16109632     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  wt:hp -0.00702464     2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 hp:cyl -0.00070005     2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 wt:cyl -0.00048503     2</span>
 <span class="r-in"><span><span class="fu">eval_breakdown</span><span class="op">(</span><span class="va">mid</span>, data <span class="op">=</span> <span class="va">mtcars</span>, rows <span class="op">=</span> <span class="st">"Toyota Corolla"</span>, by <span class="op">=</span> <span class="st">"variable"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MID Breakdown of a Prediction</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Intercept: 20.091</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Prediction: 32.598</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Prediction: 32.603</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Breakdown of Effects:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   term  effect</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   wt 6.18946</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   hp 6.15829</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  cyl 0.15935</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   term effect</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   wt 6.1943</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   hp 6.1571</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  cyl 0.1605</span>
 <span class="r-in"><span><span class="fu">eval_breakdown</span><span class="op">(</span><span class="va">mid</span>, data <span class="op">=</span> <span class="va">mtcars</span>, rows <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Toyota Corolla"</span>, <span class="st">"Mazda RX4"</span>, <span class="st">"Maserati Bora"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> MID Breakdown of Predictions</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Intercept: 20.091, 20.091, 20.091</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Prediction: 32.598, 21.537, 14.617</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Prediction: 32.603, 21.525, 14.617</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Breakdown of Effects:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     term Toyota Corolla  Mazda RX4 Maserati Bora</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     wt      6.1942339  0.2825245   -2.1008e+00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     hp      6.1633548  1.1376198   -3.2679e+00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    cyl      0.1606907  0.0137268   -1.3312e-01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  wt:hp     -0.0084929 -0.0088640    1.7928e-02</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 hp:cyl     -0.0016391  0.0096769    2.1584e-07</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 wt:cyl     -0.0010518  0.0118479    1.0071e-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     term Toyota Corolla Mazda RX4 Maserati Bora</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     wt     6.19808601 0.2491134    -2.0822603</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     hp     6.16098316 1.1557706    -3.2884270</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    cyl     0.16109632 0.0121498    -0.1326506</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  wt:hp    -0.00702464 0.0035497     0.0301591</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 hp:cyl    -0.00070005 0.0080544    -0.0093591</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 wt:cyl    -0.00048503 0.0058454     0.0088809</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

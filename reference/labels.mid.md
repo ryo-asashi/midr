@@ -70,6 +70,7 @@ select specific main effects or interactions.
 ``` r
 mid <- interpret(Ozone ~ (Wind + Temp + Solar.R)^2, data = airquality, lambda = 0.5)
 #> 'model' not passed: response variable in 'data' is used
+#> not strictly centered: max absolute average effect = 1.22731e-07
 
 # Extract all term labels, or only main effects
 labels(mid)

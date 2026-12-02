@@ -76,6 +76,7 @@ data(airquality, package = "datasets")
 aq <- na.omit(airquality)
 mid <- interpret(Ozone ~ (Solar.R + Wind + Temp)^2, data = aq, lambda = 0.5)
 #> 'model' not passed: response variable in 'data' is used
+#> not strictly centered: max absolute average effect = 1.22731e-07
 imp_v <- eval_importance(mid, by = "variable")
 
 plot(imp_v, type = "boxplot")

@@ -143,27 +143,27 @@ For a detailed breakdown, setting <code>type = "terms"</code> returns a matrix w
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Predict on new data</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">airquality</span><span class="op">[</span><span class="va">test</span>, <span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 20.567319 13.072444 15.205206 11.577466  7.076900 12.749324 13.802332</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8]  9.219133  6.915020 18.056718</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 21.035533 13.351113 15.548689 11.694614  7.048164 12.733923 14.162021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8]  9.208335  6.916629 18.307840</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get predictions on the link scale</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">airquality</span><span class="op">[</span><span class="va">test</span>, <span class="op">]</span>, type <span class="op">=</span> <span class="st">"link"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 3.023703 2.570507 2.721638 2.449061 1.956836 2.545478 2.624838 2.221281</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] 1.933696 2.893518</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 3.046213 2.591600 2.743976 2.459128 1.952767 2.544270 2.650564 2.220109</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] 1.933928 2.907329</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get the contributions of specific terms</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">mid</span>, <span class="va">airquality</span><span class="op">[</span><span class="va">test</span>, <span class="op">]</span>, terms <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Temp"</span>, <span class="st">"Wind"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"terms"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             Temp        Wind</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,] -0.4407593  0.03339958</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,] -0.4721933 -0.07545538</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,] -0.4522206 -0.08764899</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,] -0.7351731 -0.11169699</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,] -1.0414042 -0.30023272</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,] -0.4872913 -0.25282426</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,] -0.5338234 -0.10880959</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,] -0.9269931 -0.16332033</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,] -0.8125819 -0.08896022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10,] -0.4332497 -0.10880959</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,] -0.4433306  0.03670990</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,] -0.4705713 -0.07541408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,] -0.4504898 -0.08357648</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,] -0.7367328 -0.10879559</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,] -1.0393930 -0.29706703</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,] -0.4898967 -0.24784741</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,] -0.5364629 -0.11382556</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,] -0.9264889 -0.15978588</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,] -0.8135847 -0.08026205</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10,] -0.4330160 -0.11382556</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"constant")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.44554</span>
 </code></pre></div>

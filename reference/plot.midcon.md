@@ -96,6 +96,7 @@ data(airquality, package = "datasets")
 aq <- na.omit(airquality)
 mid <- interpret(Ozone ~ (Solar.R + Wind + Temp)^2, data = aq, lambda = 0.5)
 #> 'model' not passed: response variable in 'data' is used
+#> not strictly centered: max absolute average effect = 1.22731e-07
 con <- eval_conditional(mid, variable = "Wind", data = aq, max.nsamples = 30L)
 #> number of observations exceeds 'max.nsamples': a sample of 30 observations from 'data' is used
 plot(con, var.color = Temp)
