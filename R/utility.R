@@ -41,17 +41,6 @@ clean_names <- function(x, prefix = "X", sep = "") {
 }
 
 
-attract <- function(x, margin) {
-  x[abs(x) <= margin] <- 0
-  x
-}
-
-
-is_discrete <- function(x) {
-  is.factor(x) || is.character(x) || is.logical(x)
-}
-
-
 interaction_frame <- function(x, y) {
   if (!is.data.frame(x) && !is.matrix(x))
     x <- as.matrix(x)

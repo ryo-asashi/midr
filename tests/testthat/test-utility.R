@@ -1,12 +1,5 @@
 # tests/testthat/test-utility.R
 
-test_that("attract works correctly", {
-  x <- c(-1.5, -0.5, 0, 0.5, 1.5)
-  expect_equal(attract(x, margin = 0.5), c(-1.5, 0, 0, 0, 1.5))
-  expect_equal(attract(x, margin = 1.0), c(-1.5, 0, 0, 0, 1.5))
-  expect_identical(attract(x, margin = 0), x)
-})
-
 test_that("is_discrete identifies types correctly", {
   expect_true(is_discrete(factor(c("A", "B"))))
   expect_true(is_discrete(c("A", "B")))

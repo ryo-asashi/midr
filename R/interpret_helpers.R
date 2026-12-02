@@ -532,7 +532,7 @@ solve_mid <- function(
 
 
 assemble_object <- function(
-    object, cl, prep, meta, fit, delt, intercept, na.action, verbosity
+    object, cl, prep, meta, fit, delt, intercept, na.action, nil, verbosity
 ) {
   x <- prep$x
   y <- prep$y
@@ -547,7 +547,7 @@ assemble_object <- function(
   if (is.null(intercept)) {
     intercept <- structure(beta[1L, ], names = colnames(y))
   } else {
-    intercept <- attract(intercept, 0)
+    intercept[abs(intercept) <= nil] <- 0
   }
   lp <- matrix(rep(intercept, each = n), nrow = n, ncol = ntargets,
                dimnames = list(NULL, colnames(y)))
@@ -620,7 +620,8 @@ assemble_object <- function(
   obj$residuals <- if (ntargets == 1L) as.numeric(residuals) else residuals
   tss <- colSums(sweep(y, 2L, intercept, "-") ^ 2 * weights)
   rss <- colSums(residuals ^ 2 * weights)
-  uir <- attract(rss / tss, 0)
+  uir <- rss / tss
+  uir[abs(uir) <= 1e-12] <- 0
   verbose(paste0("uninterpreted variation ratio: ", examples(uir)), verbosity, 3L)
   obj$ratio <- uir
 
@@ -633,7 +634,8 @@ assemble_object <- function(
     mu <- colSums(yres * weights) / sum(weights)
     tss <- colSums(sweep(yres, 2L, mu, "-") ^ 2 * weights)
     rss <- colSums(resres ^ 2 * weights)
-    uir <- attract(rss / tss, 0)
+    uir <- rss / tss
+    uir[abs(uir) <= 1e-12] <- 0
     verbose(paste0("uninterpreted variation ratio (response): ", examples(uir)), verbosity, 3L)
     obj$ratio <- if (ntargets == 1L) {
       c(working = obj$ratio, response = uir)

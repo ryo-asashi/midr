@@ -249,6 +249,7 @@ interpret.default <- function(
     delt = delt,
     intercept = intercept,
     na.action = na.action,
+    nil = nil,
     verbosity = verbosity
   )
   if (!internal_call) {
