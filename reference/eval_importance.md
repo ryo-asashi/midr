@@ -118,7 +118,7 @@ mid <- interpret(Ozone ~ (Solar.R + Wind + Temp)^2, data = aq, lambda = 0.5)
 
 eval_importance(mid)
 #> 
-#> MID Importance based on 111 Observations
+#> Term Importance based on 111 Observations
 #> 
 #> Measure: Mean Absolute Contribution
 #> 
@@ -132,7 +132,7 @@ eval_importance(mid)
 #> 6    Wind:Temp    0.45307     2
 eval_importance(mid, by = "variable", measure = "rmse")
 #> 
-#> MID Importance based on 111 Observations
+#> Variable Importance based on 111 Observations
 #> 
 #> Measure: Root Mean Square Contribution
 #> 

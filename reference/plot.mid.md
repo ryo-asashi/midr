@@ -60,7 +60,9 @@ ggmid(
 
 - theme:
 
-  a color theme name or `"colortheme"` object.
+  a color theme name or an object coercible to `"colortheme"`. For
+  details, see
+  [`colortheme::colortheme()`](https://ryo-asashi.github.io/colortheme/reference/colortheme.html).
 
 - intercept:
 
@@ -133,10 +135,10 @@ The `type` argument selects the visualization style:
 
 ## See also
 
+[`plot`](https://rdrr.io/r/base/plot.html),
 [`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
-[`plot.mids`](https://ryo-asashi.github.io/midr/reference/plot.mids.md),
-[`subset.mid`](https://ryo-asashi.github.io/midr/reference/subset.mid.md),
-[`predict.mid`](https://ryo-asashi.github.io/midr/reference/predict.mid.md)
+[`persp.mid`](https://ryo-asashi.github.io/midr/reference/persp.mid.md),
+[`plot.mids`](https://ryo-asashi.github.io/midr/reference/plot.mids.md)
 
 ## Examples
 

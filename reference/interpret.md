@@ -177,11 +177,13 @@ interpret(
 
 - encoders:
 
-  a named list of atomic vectors or "encoder" objects. Atomic vectors
-  are automatically converted into encoders, and each encoder is used to
-  encode the variable of the corresponding name. If a nested list named
-  `main.effects` or `interactions` is provided, the enclosed encoders
-  are used exclusively for main effects or interactions, respectively.
+  a named list of atomic vectors or "encoder" objects created with
+  [`make_encoder()`](https://ryo-asashi.github.io/midr/reference/make_encoder.md).
+  Atomic vectors are automatically converted into encoders, and each
+  encoder is used to encode the variable of the corresponding name. If a
+  nested list named `main.effects` or `interactions` is provided, the
+  enclosed encoders are used exclusively for main effects or
+  interactions, respectively.
 
 - split:
 
@@ -404,14 +406,20 @@ Models by Maximum Interpretation Decomposition.” 2506.08338,
 
 ## See also
 
-[`print.mid`](https://ryo-asashi.github.io/midr/reference/print.mid.md),
-[`summary.mid`](https://ryo-asashi.github.io/midr/reference/summary.mid.md),
-[`predict.mid`](https://ryo-asashi.github.io/midr/reference/predict.mid.md),
 [`plot.mid`](https://ryo-asashi.github.io/midr/reference/plot.mid.md),
-[`ggmid`](https://ryo-asashi.github.io/midr/reference/plot.mid.md),
+[`plot.mids`](https://ryo-asashi.github.io/midr/reference/plot.mids.md),
+[`persp.mid`](https://ryo-asashi.github.io/midr/reference/persp.mid.md),
+[`predict.mid`](https://ryo-asashi.github.io/midr/reference/predict.mid.md),
+[`summary.mid`](https://ryo-asashi.github.io/midr/reference/summary.mid.md),
+[`subset.mid`](https://ryo-asashi.github.io/midr/reference/subset.mid.md),
+[`labels.mid`](https://ryo-asashi.github.io/midr/reference/labels.mid.md),
+[`print.mid`](https://ryo-asashi.github.io/midr/reference/print.mid.md),
 [`eval_importance`](https://ryo-asashi.github.io/midr/reference/eval_importance.md),
 [`eval_conditional`](https://ryo-asashi.github.io/midr/reference/eval_conditional.md),
-[`eval_breakdown`](https://ryo-asashi.github.io/midr/reference/eval_breakdown.md)
+[`eval_breakdown`](https://ryo-asashi.github.io/midr/reference/eval_breakdown.md),
+[`get_yhat`](https://ryo-asashi.github.io/midr/reference/get_yhat.md),
+[`make_link`](https://ryo-asashi.github.io/midr/reference/make_link.md),
+[`make_encoder`](https://ryo-asashi.github.io/midr/reference/make_encoder.md)
 
 ## Examples
 

@@ -85,6 +85,7 @@ model's component functions, excluding others.
 
 ## See also
 
+[`predict`](https://rdrr.io/r/stats/predict.html),
 [`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
 [`get_yhat`](https://ryo-asashi.github.io/midr/reference/get_yhat.md)
 

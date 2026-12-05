@@ -53,7 +53,9 @@ ggmid(
 
 - theme:
 
-  optional color theme name or `"colortheme"` object.
+  a color theme name or an object coercible to `"colortheme"`. For
+  details, see
+  [`colortheme::colortheme()`](https://ryo-asashi.github.io/colortheme/reference/colortheme.html).
 
 - terms:
 
@@ -101,8 +103,8 @@ returns a `"ggplot"` object.
 ## See also
 
 [`eval_breakdown`](https://ryo-asashi.github.io/midr/reference/eval_breakdown.md),
-[`plot.midbrk`](https://ryo-asashi.github.io/midr/reference/plot.midbrk.md),
-[`midlist`](https://ryo-asashi.github.io/midr/reference/midlist.md)
+[`midlist`](https://ryo-asashi.github.io/midr/reference/midlist.md),
+[`plot.midbrk`](https://ryo-asashi.github.io/midr/reference/plot.midbrk.md)
 
 ## Examples
 

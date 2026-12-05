@@ -182,6 +182,10 @@ applied: Each unique level becomes a column in the output matrix. When a
 variable has high cardinality, you can use `lump` and `k` to reduce
 dimensionality.
 
+## See also
+
+[`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md)
+
 ## Examples
 
 ``` r

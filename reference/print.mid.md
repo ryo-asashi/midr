@@ -59,6 +59,7 @@ collections ("midlist"), it prints the first few models up to
 
 ## See also
 
+[`print`](https://rdrr.io/r/base/print.html),
 [`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
 [`summary.mid`](https://ryo-asashi.github.io/midr/reference/summary.mid.md)
 

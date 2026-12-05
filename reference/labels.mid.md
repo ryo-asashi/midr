@@ -55,13 +55,16 @@ A character vector of matching term labels.
 These methods return the term labels stored in `object`, making it easy
 to pass subsets of term labels directly to
 [`plot.mid()`](https://ryo-asashi.github.io/midr/reference/plot.mid.md),
-[`ggmid()`](https://ryo-asashi.github.io/midr/reference/plot.mid.md), or
-[`subset.mid()`](https://ryo-asashi.github.io/midr/reference/subset.mid.md).
+[`subset.mid()`](https://ryo-asashi.github.io/midr/reference/subset.mid.md),
+or
+[`predict.mid()`](https://ryo-asashi.github.io/midr/reference/predict.mid.md).
 Filtering arguments (`require`, `remove`, `order`) can be combined to
 select specific main effects or interactions.
 
 ## See also
 
+[`labels`](https://rdrr.io/r/base/labels.html),
+[`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
 [`labels.midlist`](https://ryo-asashi.github.io/midr/reference/labels.midlist.md),
 [`subset.mid`](https://ryo-asashi.github.io/midr/reference/subset.mid.md)
 

@@ -125,6 +125,7 @@ The design of `get_yhat()` is strongly influenced by `DALEX::yhat()`.
 
 ## See also
 
+[`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
 [`predict.mid`](https://ryo-asashi.github.io/midr/reference/predict.mid.md)
 
 ## Examples

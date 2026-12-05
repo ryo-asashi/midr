@@ -59,8 +59,9 @@ effects (excluding `.density`) for each matched term.
 
 ## See also
 
-[`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
-[`predict.mid`](https://ryo-asashi.github.io/midr/reference/predict.mid.md)
+[`subset`](https://rdrr.io/r/base/subset.html),
+[`coef`](https://rdrr.io/r/stats/coef.html),
+[`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md)
 
 ## Examples
 

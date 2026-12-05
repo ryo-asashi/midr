@@ -43,7 +43,9 @@ ggmid(
 
 - theme:
 
-  optional color theme name or `"colortheme"` object.
+  a color theme name or an object coercible to `"colortheme"`. For
+  details, see
+  [`colortheme::colortheme()`](https://ryo-asashi.github.io/colortheme/reference/colortheme.html).
 
 - terms:
 

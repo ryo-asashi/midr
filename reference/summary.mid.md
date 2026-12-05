@@ -73,6 +73,7 @@ fitted MID model. The output includes:
 
 ## See also
 
+[`summary`](https://rdrr.io/r/base/summary.html),
 [`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
 [`print.mid`](https://ryo-asashi.github.io/midr/reference/print.mid.md)
 

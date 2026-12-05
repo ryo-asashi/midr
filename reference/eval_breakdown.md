@@ -99,7 +99,7 @@ mid <- interpret(mpg ~ (wt + hp + cyl)^2, data = mtcars, lambda = 0.5)
 
 eval_breakdown(mid, data = mtcars, rows = "Toyota Corolla")
 #> 
-#> MID Breakdown of a Prediction
+#> Prediction Breakdown by Term
 #> 
 #> Intercept: 20.091
 #> 
@@ -115,7 +115,7 @@ eval_breakdown(mid, data = mtcars, rows = "Toyota Corolla")
 #> 6 wt:cyl -0.00048503     2
 eval_breakdown(mid, data = mtcars, rows = "Toyota Corolla", by = "variable")
 #> 
-#> MID Breakdown of a Prediction
+#> Prediction Breakdown by Variable
 #> 
 #> Intercept: 20.091
 #> 
@@ -128,7 +128,7 @@ eval_breakdown(mid, data = mtcars, rows = "Toyota Corolla", by = "variable")
 #> 3  cyl 0.1605
 eval_breakdown(mid, data = mtcars, rows = c("Toyota Corolla", "Mazda RX4", "Maserati Bora"))
 #> 
-#> MID Breakdown of Predictions
+#> Prediction Breakdowns by Term
 #> 
 #> Intercept: 20.091, 20.091, 20.091
 #> 

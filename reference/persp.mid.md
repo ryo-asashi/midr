@@ -36,8 +36,10 @@ persp(
 
 - theme:
 
-  optional color theme name or `"colortheme"` object used to color
-  surface facets. Defaults to `NULL` (standard
+  a color theme name or an object coercible to `"colortheme"`. For
+  details, see
+  [`colortheme::colortheme()`](https://ryo-asashi.github.io/colortheme/reference/colortheme.html).
+  Defaults to `NULL` (standard
   [`persp()`](https://rdrr.io/r/graphics/persp.html) appearance).
 
 - intercept:
@@ -101,8 +103,8 @@ effect values using
 ## See also
 
 [`persp`](https://rdrr.io/r/graphics/persp.html),
-[`plot.mid`](https://ryo-asashi.github.io/midr/reference/plot.mid.md),
-[`subset.mid`](https://ryo-asashi.github.io/midr/reference/subset.mid.md)
+[`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md),
+[`plot.mid`](https://ryo-asashi.github.io/midr/reference/plot.mid.md)
 
 ## Examples
 

@@ -52,7 +52,9 @@ ggmid(
 
 - theme:
 
-  optional color theme name or `"colortheme"` object.
+  a color theme name or an object coercible to `"colortheme"`. For
+  details, see
+  [`colortheme::colortheme()`](https://ryo-asashi.github.io/colortheme/reference/colortheme.html).
 
 - var.alpha, var.linetype, var.linewidth:
 
@@ -86,8 +88,8 @@ returns a `"ggplot"` object.
 ## See also
 
 [`eval_conditional`](https://ryo-asashi.github.io/midr/reference/eval_conditional.md),
-[`plot.midcon`](https://ryo-asashi.github.io/midr/reference/plot.midcon.md),
-[`midlist`](https://ryo-asashi.github.io/midr/reference/midlist.md)
+[`midlist`](https://ryo-asashi.github.io/midr/reference/midlist.md),
+[`plot.midcon`](https://ryo-asashi.github.io/midr/reference/plot.midcon.md)
 
 ## Examples
 

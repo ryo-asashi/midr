@@ -95,7 +95,8 @@ The available links and their parameters are:
 
 ## See also
 
-[`make.link`](https://rdrr.io/r/stats/make.link.html)
+[`make.link`](https://rdrr.io/r/stats/make.link.html),
+[`interpret`](https://ryo-asashi.github.io/midr/reference/interpret.md)
 
 ## Examples
 
@@ -117,7 +118,7 @@ print(lk)
 #> 
 #> function (mu) 
 #> stats::qt(mu, df = df)
-#> <environment: 0x55ae2edcf640>
+#> <environment: 0x64831791b510>
 plot(x <- seq(-5, 5, length.out = 50), lk$linkinv(x), type = "l")
 lk <- make_link("robit", df = 1)
 cat(lk$name) # cauchit
@@ -147,7 +148,7 @@ make_link("shifted.log", h = 1) # Returns link="log1p"
 #> 
 #> function (mu) 
 #> log1p(mu)
-#> <environment: 0x55ae2f4b3108>
+#> <environment: 0x648317def0a8>
 
 # Box-Cox with lambda=1 simplifies to shifted identity
 make_link("box-cox", lambda = 1)
@@ -155,5 +156,5 @@ make_link("box-cox", lambda = 1)
 #> 
 #> function (mu) 
 #> mu + h
-#> <environment: 0x55ae2f508e78>
+#> <environment: 0x648317e434b8>
 ```
