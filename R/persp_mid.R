@@ -22,8 +22,8 @@
 #' @param x a \code{"mid"} object, typically the result of \code{\link{interpret}()}.
 #' @param terms a character vector of term labels/expressions or a formula
 #'   specifying 2-variable effects to plot. Defaults to all second-order interactions.
-#' @param theme optional color theme name or \code{"colortheme"} object used to
-#'   color surface facets. Defaults to \code{NULL} (standard \code{persp()} appearance).
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
+#'   Defaults to \code{NULL} (standard \code{persp()} appearance).
 #' @param intercept logical. If \code{TRUE}, adds the intercept to the plotted
 #'   effect (or inferred from each term expression when omitted).
 #' @param main.effects logical. If \code{TRUE}, includes constituent main effects
@@ -43,7 +43,7 @@
 #' \code{persp.mid()} invisibly returns the viewing transformation matrix for a
 #' single plot, or a named list of such matrices when multiple plots are drawn.
 #'
-#' @seealso \code{\link[graphics]{persp}}, \code{\link{plot.mid}}, \code{\link{subset.mid}}
+#' @seealso \code{\link[graphics]{persp}}, \code{\link{interpret}}, \code{\link{plot.mid}}
 #'
 #' @examples
 #' mid <- interpret(mpg ~ wt * hp + factor(am), data = mtcars, lambda = 0.5)

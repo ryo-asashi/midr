@@ -47,5 +47,5 @@ predict(submid, head(airquality), type = "terms")
 coef(mid, terms = c("Wind", "Wind:Temp"), intercept = FALSE)
 }
 \seealso{
-\code{\link{interpret}}, \code{\link{predict.mid}}
+\code{\link[base]{subset}}, \code{\link[stats]{coef}}, \code{\link{interpret}}
 }

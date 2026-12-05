@@ -45,5 +45,5 @@ print(mid)
 print(mid, main.effects = TRUE)
 }
 \seealso{
-\code{\link{interpret}}, \code{\link{summary.mid}}
+\code{\link[base]{print}}, \code{\link{interpret}}, \code{\link{summary.mid}}
 }

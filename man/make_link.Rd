@@ -76,5 +76,5 @@ make_link("shifted.log", h = 1) # Returns link="log1p"
 make_link("box-cox", lambda = 1)
 }
 \seealso{
-\code{\link[stats]{make.link}}
+\code{\link[stats]{make.link}}, \code{\link{interpret}}
 }

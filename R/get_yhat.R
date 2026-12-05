@@ -36,7 +36,7 @@
 #' @returns
 #' \code{get_yhat()} returns a numeric vector or matrix of model predictions for \code{newdata}.
 #'
-#' @seealso \code{\link{predict.mid}}
+#' @seealso \code{\link{interpret}}, \code{\link{predict.mid}}
 #'
 #' @export get_yhat
 #'

@@ -91,7 +91,7 @@ interpret(object, ...)
 
 \item{verbosity}{the level of verbosity. \code{0}: fatal, \code{1}: warning (default), \code{2}: info or \code{3}: debug.}
 
-\item{encoders}{a named list of atomic vectors or "encoder" objects. Atomic vectors are automatically converted into encoders, and each encoder is used to encode the variable of the corresponding name. If a nested list named \code{main.effects} or \code{interactions} is provided, the enclosed encoders are used exclusively for main effects or interactions, respectively.}
+\item{encoders}{a named list of atomic vectors or "encoder" objects created with \code{\link{make_encoder}()}. Atomic vectors are automatically converted into encoders, and each encoder is used to encode the variable of the corresponding name. If a nested list named \code{main.effects} or \code{interactions} is provided, the enclosed encoders are used exclusively for main effects or interactions, respectively.}
 
 \item{split}{a character string specifying the splitting strategy for numeric variables: \code{"quantile"} or \code{"uniform"}.}
 
@@ -203,5 +203,5 @@ plot(mids, "time", intercept = TRUE, legend = "topright", lwd = 1.5)
 Asashiba R, Kozuma R, Iwasawa H (2025). “midr: Learning from Black-Box Models by Maximum Interpretation Decomposition.” 2506.08338, \url{https://arxiv.org/abs/2506.08338}.
 }
 \seealso{
-\code{\link{print.mid}}, \code{\link{summary.mid}}, \code{\link{predict.mid}}, \code{\link{plot.mid}}, \code{\link{ggmid}}, \code{\link{eval_importance}}, \code{\link{eval_conditional}}, \code{\link{eval_breakdown}}
+\code{\link{plot.mid}}, \code{\link{plot.mids}}, \code{\link{persp.mid}}, \code{\link{predict.mid}}, \code{\link{summary.mid}}, \code{\link{subset.mid}}, \code{\link{labels.mid}}, \code{\link{print.mid}}, \code{\link{eval_importance}}, \code{\link{eval_conditional}}, \code{\link{eval_breakdown}}, \code{\link{get_yhat}}, \code{\link{make_link}}, \code{\link{make_encoder}}
 }

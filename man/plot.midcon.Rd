@@ -38,7 +38,7 @@
 
 \item{type}{visualization style: \code{"iceplot"} (default) or \code{"centered"}.}
 
-\item{theme}{optional color theme name or \code{"colortheme"} object.}
+\item{theme}{a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.}
 
 \item{var.alpha, var.color, var.linetype, var.linewidth}{optional variable names or
 expressions evaluated in \code{observed} to map aesthetics across curves.}

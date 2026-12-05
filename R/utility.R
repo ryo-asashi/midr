@@ -20,6 +20,11 @@ add_s <- function(n, noun, suffix = "s") {
 }
 
 
+capitalize <- function(x) {
+  substr(x, 1L, 1L) <- toupper(substr(x, 1L, 1L))
+  x
+}
+
 examples <- function(x, n = 3L, ...) {
   if (is.data.frame(x)) x <- as.matrix(x)
   dts <- if (length(x) > n) ", ..." else ""

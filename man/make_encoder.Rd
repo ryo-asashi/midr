@@ -118,3 +118,6 @@ encode(enc_fac, iris$Species[c(1, 51, 101)])
 # Directly encode a raw vector
 head(encode(iris$Petal.Width, k = 4L, type = "constant"))
 }
+\seealso{
+\code{\link{interpret}}
+}

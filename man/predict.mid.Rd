@@ -68,5 +68,5 @@ predict(mid, airquality[test, ], type = "link")
 predict(mid, airquality[test, ], terms = c("Temp", "Wind"), type = "terms")
 }
 \seealso{
-\code{\link{interpret}}, \code{\link{get_yhat}}
+\code{\link[stats]{predict}}, \code{\link{interpret}}, \code{\link{get_yhat}}
 }

@@ -29,7 +29,7 @@
 #' @param x,object a \code{"mid"} object to be visualized.
 #' @param terms a character vector of term labels/expressions or a formula specifying what to plot. Defaults to all main effects.
 #' @param type visualization style: \code{"effect"}, \code{"data"}, or \code{"compound"}.
-#' @param theme a color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param intercept logical. If \code{TRUE}, adds the intercept to the plotted effect (or inferred from each term expression when omitted).
 #' @param main.effects logical. If \code{TRUE}, includes constituent main effects when plotting an interaction term.
 #' @param data a data.frame used for \code{type = "data"} / \code{"compound"} or when plotting raw-variable expressions (e.g., \code{"x"} when \code{log(x)} is in the model).
@@ -53,7 +53,7 @@
 #' \code{plot()} returns \code{NULL} invisibly.
 #' \code{ggmid()} returns a \code{"ggplot"} object for a single plot, or a named list of \code{"ggplot"} objects for multiple plots.
 #'
-#' @seealso \code{\link{interpret}}, \code{\link{plot.mids}}, \code{\link{subset.mid}}, \code{\link{predict.mid}}
+#' @seealso \code{\link[base]{plot}}, \code{\link{interpret}}, \code{\link{persp.mid}}, \code{\link{plot.mids}}
 #'
 #' @name plot.mid
 #' @rdname plot.mid
@@ -124,7 +124,7 @@ autoplot.mid <- function(object, ...) {
 #' @param x,object a \code{"mids"} collection object.
 #' @param terms optional character vector or formula specifying main-effect terms to plot.
 #' @param type comparison style: \code{"effect"} (default) or \code{"series"}.
-#' @param theme a color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param intercept logical. If \code{TRUE}, adds the intercept to the plotted effect (or inferred from \code{terms} when omitted).
 #' @param limits optional numeric vector of length 2 for the effect axis limits.
 #' @param resolution optional integer specifying evaluation grid density for continuous variables.
@@ -155,7 +155,7 @@ autoplot.mid <- function(object, ...) {
 #' \code{plot()} returns \code{NULL} invisibly.
 #' \code{ggmid()} returns a \code{"ggplot"} object for a single plot, or a named list of \code{"ggplot"} objects for multiple plots.
 #'
-#' @seealso \code{\link{plot.mid}}, \code{\link{midlist}}
+#' @seealso \code{\link[base]{plot}}, \code{\link{interpret}}, \code{\link{midlist}}, \code{\link{plot.mid}}
 #'
 #' @name plot.mids
 #' @rdname plot.mids

@@ -36,7 +36,7 @@
 
 \item{type}{comparison style: \code{"effect"} (default) or \code{"series"}.}
 
-\item{theme}{a color theme name or \code{"colortheme"} object.}
+\item{theme}{a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.}
 
 \item{intercept}{logical. If \code{TRUE}, adds the intercept to the plotted effect (or inferred from \code{terms} when omitted).}
 
@@ -86,5 +86,5 @@ if (requireNamespace("survival", quietly = TRUE)) {
 }
 }
 \seealso{
-\code{\link{plot.mid}}, \code{\link{midlist}}
+\code{\link[base]{plot}}, \code{\link{interpret}}, \code{\link{midlist}}, \code{\link{plot.mid}}
 }

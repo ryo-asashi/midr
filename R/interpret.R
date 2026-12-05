@@ -80,7 +80,7 @@
 #'
 #' If a matrix is provided for \code{y}, \code{interpret()} returns a "midrib" and "mids" object.
 #'
-#' @seealso \code{\link{print.mid}}, \code{\link{summary.mid}}, \code{\link{predict.mid}}, \code{\link{plot.mid}}, \code{\link{ggmid}}, \code{\link{eval_importance}}, \code{\link{eval_conditional}}, \code{\link{eval_breakdown}}
+#' @seealso \code{\link{plot.mid}}, \code{\link{plot.mids}}, \code{\link{persp.mid}}, \code{\link{predict.mid}}, \code{\link{summary.mid}}, \code{\link{subset.mid}}, \code{\link{labels.mid}}, \code{\link{print.mid}}, \code{\link{eval_importance}}, \code{\link{eval_conditional}}, \code{\link{eval_breakdown}}, \code{\link{get_yhat}}, \code{\link{make_link}}, \code{\link{make_encoder}}
 #'
 #' @references Asashiba R, Kozuma R, Iwasawa H (2025). “midr: Learning from Black-Box Models by Maximum Interpretation Decomposition.” 2506.08338, \url{https://arxiv.org/abs/2506.08338}.
 #'
@@ -98,7 +98,7 @@ interpret <- function(object, ...)
 #' @param link a character string specifying the link function. This can be one of the links from \code{\link[stats]{make.link}()} (e.g., "log", "logit", "probit", "cauchit"), one of the links from \code{\link{make_link}()} (e.g., "log1p", "robit", "scobit", "box-cox"), or a custom object containing at least the \code{linkfun()} and \code{linkinv()} functions.
 #' @param k an integer or a vector of two integers specifying the maximum number of sample points for main effects (\code{k[1]}) and interactions (\code{k[2]}). If a single integer is provided, it is used for main effects while the value for interactions is automatically determined. Any \code{NA} value will also trigger this automatic determination. With non-positive values, all unique data points are used as sample points.
 #' @param type a character string, an integer, or a vector of length two specifying the encoding type. Can be integer (\code{1} for linear, \code{0} for step) or character (\code{"linear"}, \code{"constant"}). If a vector is passed, \code{type[1L]} is used for main effects and \code{type[2L]} is used for interactions.
-#' @param encoders a named list of atomic vectors or "encoder" objects. Atomic vectors are automatically converted into encoders, and each encoder is used to encode the variable of the corresponding name. If a nested list named \code{main.effects} or \code{interactions} is provided, the enclosed encoders are used exclusively for main effects or interactions, respectively.
+#' @param encoders a named list of atomic vectors or "encoder" objects created with \code{\link{make_encoder}()}. Atomic vectors are automatically converted into encoders, and each encoder is used to encode the variable of the corresponding name. If a nested list named \code{main.effects} or \code{interactions} is provided, the enclosed encoders are used exclusively for main effects or interactions, respectively.
 #' @param interactions logical. If \code{TRUE} and if \code{terms} and \code{formula} are not supplied, all interactions for each pair of variables are modeled and calculated.
 #' @param terms a character vector of term labels or formula, specifying the set of component functions to be modeled. If not passed, \code{terms} includes all main effects, and all second-order interactions if \code{interactions} is \code{TRUE}.
 #' @param singular.ok logical. If \code{FALSE}, a singular fit is an error.
@@ -353,6 +353,8 @@ interpret.formula <- function(
                            verbosity = verbosity, internal.call = TRUE, ...)
   cl$formula <- formula
   ret$call <- cl
+  if (max(get_order(mt, use.names = FALSE), na.rm = TRUE) > 2)
+    mt <- filter_terms(mt, order = 1L:2L)
   ret$terms <- mt
   if (!is.null(naa.ret <- ret$na.action))
     naai$ids <- naai$ids[-naa.ret]

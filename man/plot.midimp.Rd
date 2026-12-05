@@ -29,7 +29,7 @@
 \item{type}{visualization style: \code{"barplot"} (default), \code{"dotchart"},
 \code{"heatmap"} (when \code{by = "term"}), or \code{"boxplot"}.}
 
-\item{theme}{optional color theme name or \code{"colortheme"} object.}
+\item{theme}{a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.}
 
 \item{terms}{optional character vector specifying which terms/variables to display.}
 

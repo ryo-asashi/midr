@@ -128,7 +128,8 @@ eval_breakdown.mids <- function(
 #' @exportS3Method base::print
 #'
 print.midbrk <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
-  cat("\nMID Breakdown of a Prediction\n")
+  by <- capitalize(x$by %||% "term")
+  cat("\nPrediction Breakdown by ", by, "\n", sep = "")
   cat("\nIntercept: ", format(x$intercept, digits = digits), "\n", sep = "")
   if (!is.null(x$linear.predictor)) {
     cat("\nLinear Predictor: ", format(x$linear.predictor, digits = digits), "\n", sep = "")
@@ -145,10 +146,12 @@ print.midbrk <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
 #'
 print.midbrks <- function(x, digits = max(3L, getOption("digits") - 2L), n = 20L, ...) {
   objs <- as.list(x)
-  cat("\nMID Breakdown of Predictions\n")
+  first <- objs[[1]]
+  by <- capitalize(first$by %||% "term")
+  cat("\nPrediction Breakdowns by ", by, "\n", sep = "")
   intercept <- vapply(objs, function(y) y$intercept, numeric(1L))
   cat("\nIntercept: ", examples(intercept, digits = digits), "\n", sep = "")
-  if (!is.null(objs[[1L]]$linear.predictor)) {
+  if (!is.null(first$linear.predictor)) {
     lp <- vapply(objs, function(y) y$linear.predictor, numeric(1L))
     cat("\nLinear Predictor: ", examples(lp, digits = digits), "\n", sep = "")
   } else {

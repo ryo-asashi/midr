@@ -9,7 +9,7 @@
 #'
 #' @param x,object a \code{"midcon"} object.
 #' @param type visualization style: \code{"iceplot"} (default) or \code{"centered"}.
-#' @param theme optional color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param var.alpha,var.color,var.linetype,var.linewidth optional variable names or
 #'   expressions evaluated in \code{observed} to map aesthetics across curves.
 #' @param reference integer index of the grid point used for centering when \code{type = "centered"}.
@@ -92,7 +92,7 @@ autoplot.midcon <- function(object, ...) {
 #'
 #' @param x,object a \code{"midcons"} collection object.
 #' @param type visualization style: \code{"iceplot"} (default), \code{"centered"}, or \code{"series"}.
-#' @param theme optional color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param var.alpha,var.linetype,var.linewidth optional variable names or
 #'   expressions evaluated in \code{observed} to map aesthetics across curves.
 #' @param reference integer index of the grid point used for centering when \code{type = "centered"}.
@@ -118,7 +118,7 @@ autoplot.midcon <- function(object, ...) {
 #' \code{plot()} returns \code{NULL} invisibly.
 #' \code{ggmid()} returns a \code{"ggplot"} object.
 #'
-#' @seealso \code{\link{eval_conditional}}, \code{\link{plot.midcon}}, \code{\link{midlist}}
+#' @seealso \code{\link{eval_conditional}}, \code{\link{midlist}}, \code{\link{plot.midcon}}
 #'
 #' @name plot.midcons
 #' @rdname plot.midcons

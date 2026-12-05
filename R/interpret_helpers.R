@@ -119,6 +119,8 @@ prepare_metadata <- function(
     stop("the specified terms contain labels that are not found in 'x'")
   }
   ord <- attr(terms, "order")
+  if (max(ord, na.rm = TRUE) > 2)
+    verbose("any third-order or higher terms are ignored", verbosity, 3L)
   mts <- unique(labs[ord == 1L])
   its <- unique(labs[ord == 2L])
   p <- length(mts)

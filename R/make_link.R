@@ -66,7 +66,7 @@
 #' \item{valideta}{a function checking validity of linear predictors.}
 #' \item{name}{name of the link.}
 #'
-#' @seealso \code{\link[stats]{make.link}}
+#' @seealso \code{\link[stats]{make.link}}, \code{\link{interpret}}
 #'
 #' @export make_link
 #'

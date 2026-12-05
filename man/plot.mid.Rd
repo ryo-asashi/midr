@@ -45,7 +45,7 @@ ggmid(object, ...)
 
 \item{type}{visualization style: \code{"effect"}, \code{"data"}, or \code{"compound"}.}
 
-\item{theme}{a color theme name or \code{"colortheme"} object.}
+\item{theme}{a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.}
 
 \item{intercept}{logical. If \code{TRUE}, adds the intercept to the plotted effect (or inferred from each term expression when omitted).}
 
@@ -103,5 +103,5 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 }
 }
 \seealso{
-\code{\link{interpret}}, \code{\link{plot.mids}}, \code{\link{subset.mid}}, \code{\link{predict.mid}}
+\code{\link[base]{plot}}, \code{\link{interpret}}, \code{\link{persp.mid}}, \code{\link{plot.mids}}
 }

@@ -23,8 +23,8 @@
 \item{terms}{a character vector of term labels/expressions or a formula
 specifying 2-variable effects to plot. Defaults to all second-order interactions.}
 
-\item{theme}{optional color theme name or \code{"colortheme"} object used to
-color surface facets. Defaults to \code{NULL} (standard \code{persp()} appearance).}
+\item{theme}{a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
+Defaults to \code{NULL} (standard \code{persp()} appearance).}
 
 \item{intercept}{logical. If \code{TRUE}, adds the intercept to the plotted
 effect (or inferred from each term expression when omitted).}
@@ -81,5 +81,5 @@ persp(mid, terms = "wt * hp", theme = "azurerose", theta = 135, phi = 20)
 persp(mid, terms = "wt + hp", theme = "steps", resolution = 80L, theta = 135, phi = 20)
 }
 \seealso{
-\code{\link[graphics]{persp}}, \code{\link{plot.mid}}, \code{\link{subset.mid}}
+\code{\link[graphics]{persp}}, \code{\link{interpret}}, \code{\link{plot.mid}}
 }

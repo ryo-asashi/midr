@@ -46,6 +46,8 @@
 #'
 #' \code{encode()} returns a numeric matrix (the encoded design matrix).
 #'
+#' @seealso \code{\link{interpret}}
+#'
 #' @export make_encoder
 #'
 make_encoder <- function(x, ...)

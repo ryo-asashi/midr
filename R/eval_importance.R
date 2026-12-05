@@ -175,8 +175,9 @@ eval_importance.mids <- function(
 #' @exportS3Method base::print
 #'
 print.midimp <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
+  by <- capitalize(x$by %||% "term")
   n <- attr(x, "n", exact = TRUE) %||% nrow(x$predictions)
-  cat("\nMID Importance based on ", n, " Observation", if (n != 1L) "s", "\n", sep = "")
+  cat("\n", by, " Importance based on ", add_s(n, "Observation"), "\n", sep = "")
   cat("\nMeasure: ", x$measure, "\n", sep = "")
   cat("\nImportance:\n")
   print.data.frame(x$importance, digits = digits, ...)
@@ -187,9 +188,11 @@ print.midimp <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
 #' @exportS3Method base::print
 #'
 print.midimps <- function(x, digits = max(3L, getOption("digits") - 2L), n = 20L, ...) {
+  objs <- as.list(x)
   first <- x[[1L]]
+  by <- capitalize(first$by %||% "term")
   nobs <- attr(first, "n", exact = TRUE) %||% nrow(first$predictions)
-  cat("\nMID Importance based on ", nobs, " Observation", if (nobs != 1L) "s", "\n", sep = "")
+  cat("\n", by, " Importance based on ", add_s(nobs, "Observation"), "\n", sep = "")
   cat("\nMeasure: ", first$measure, "\n", sep = "")
   cat("\nImportance:\n")
   smry <- summary(x)

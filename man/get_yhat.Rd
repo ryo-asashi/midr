@@ -109,5 +109,5 @@ get_yhat(model, trees[1:5, ])
 predict(model, trees[1:5, ], type = "response")
 }
 \seealso{
-\code{\link{predict.mid}}
+\code{\link{interpret}}, \code{\link{predict.mid}}
 }

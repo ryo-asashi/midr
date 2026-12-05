@@ -36,7 +36,7 @@
 
 \item{type}{visualization style: \code{"iceplot"} (default), \code{"centered"}, or \code{"series"}.}
 
-\item{theme}{optional color theme name or \code{"colortheme"} object.}
+\item{theme}{a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.}
 
 \item{var.alpha, var.linetype, var.linewidth}{optional variable names or
 expressions evaluated in \code{observed} to map aesthetics across curves.}
@@ -74,5 +74,5 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 }
 }
 \seealso{
-\code{\link{eval_conditional}}, \code{\link{plot.midcon}}, \code{\link{midlist}}
+\code{\link{eval_conditional}}, \code{\link{midlist}}, \code{\link{plot.midcon}}
 }

@@ -9,7 +9,7 @@
 #'
 #' @param x,object a \code{"midbrk"} object.
 #' @param type visualization style: \code{"waterfall"} (default), \code{"barplot"}, or \code{"dotchart"}.
-#' @param theme optional color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param terms optional character vector specifying which terms/variables to display.
 #' @param max.nterms maximum number of terms to display; remaining terms are aggregated into \code{others}.
 #' @param vline logical. If \code{TRUE} (default), draws a reference line at zero (or at the intercept for waterfall plots).
@@ -86,7 +86,7 @@ autoplot.midbrk <- function(object, ...) {
 #'
 #' @param x,object a \code{"midbrks"} collection object.
 #' @param type visualization style: \code{"barplot"} (default), \code{"dotchart"}, or \code{"series"}.
-#' @param theme optional color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param terms optional character vector specifying which terms/variables to display.
 #' @param max.nterms maximum number of terms to display; remaining terms are aggregated into \code{others}.
 #' @param vline logical. If \code{TRUE} (default), draws a reference line at zero.
@@ -124,7 +124,7 @@ autoplot.midbrk <- function(object, ...) {
 #' \code{plot()} returns \code{NULL} invisibly.
 #' \code{ggmid()} returns a \code{"ggplot"} object.
 #'
-#' @seealso \code{\link{eval_breakdown}}, \code{\link{plot.midbrk}}, \code{\link{midlist}}
+#' @seealso \code{\link{eval_breakdown}}, \code{\link{midlist}}, \code{\link{plot.midbrk}}
 #'
 #' @name plot.midbrks
 #' @rdname plot.midbrks

@@ -28,7 +28,7 @@
 #' \code{ids}.
 #' For a \code{"mids"} collection, a collection of class \code{c("midcons", "midlist")}.
 #'
-#' @seealso \code{\link{interpret}}, \code{\link{plot.midcon}}, \code{\link{ggmid.midcon}}
+#' @seealso \code{\link{interpret}}, \code{\link{plot.midcon}}, \code{\link{plot.midcons}}
 #'
 #' @export eval_conditional
 #'
@@ -185,8 +185,8 @@ eval_conditional.mids <- function(
 #'
 print.midcon <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
   n <- attr(x, "n", exact = TRUE) %||% nrow(x$observed)
-  cat("\nMID Conditional Expectation for '", x$variable, "' (", n, " Observation",
-      if (n != 1L) "s", ")\n", sep = "")
+  cat("\nConditional Expectation for '", x$variable, "' (",
+      add_s(n, "Observation"), ")\n", sep = "")
   cat("\nGrid Values: ", examples(x$values, digits = digits), "\n", sep = "")
   cat("\nObserved Head:\n")
   print.data.frame(utils::head(x$observed, 6L), digits = digits, ...)
@@ -200,8 +200,8 @@ print.midcons <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
   objs <- as.list(x)
   first <- objs[[1L]]
   n <- attr(first, "n", exact = TRUE) %||% nrow(first$observed)
-  cat("\nMID Conditional Expectations for '", first$variable, "' (", length(objs),
-      " Models, ", n, " Observation", if (n != 1L) "s", ")\n", sep = "")
+  cat("\nConditional Expectations for '", first$variable, "' (",
+      add_s(length(objs), "Model"), ", ", add_s(n, "Observation"), ")\n", sep = "")
   cat("\nModels: ", paste(labels(x), collapse = ", "), "\n", sep = "")
   cat("\nGrid Values: ", examples(first$values, digits = digits), "\n", sep = "")
   invisible(x)

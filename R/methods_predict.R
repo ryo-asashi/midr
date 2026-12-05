@@ -39,7 +39,7 @@
 #'
 #' For a collection ("mids"), \code{predict.mids()} returns a numeric matrix where each column corresponds to a model if \code{type} is "response" or "link", or a list of numeric matrices if \code{type = "terms"}.
 #'
-#' @seealso \code{\link{interpret}}, \code{\link{get_yhat}}
+#' @seealso \code{\link[stats]{predict}}, \code{\link{interpret}}, \code{\link{get_yhat}}
 #'
 #' @exportS3Method stats::predict
 #'

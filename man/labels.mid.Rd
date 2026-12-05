@@ -37,7 +37,7 @@ objects (\code{"midimp"}, \code{"midbrk"}, \code{"midcon"}).
 \details{
 These methods return the term labels stored in \code{object}, making it easy
 to pass subsets of term labels directly to \code{\link{plot.mid}()},
-\code{\link{ggmid}()}, or \code{\link{subset.mid}()}.
+\code{\link{subset.mid}()}, or \code{\link{predict.mid}()}.
 Filtering arguments (\code{require}, \code{remove}, \code{order}) can be
 combined to select specific main effects or interactions.
 }
@@ -53,5 +53,5 @@ imp <- eval_importance(mid)
 plot(imp, terms = labels(imp, require = "Wind"))
 }
 \seealso{
-\code{\link{labels.midlist}}, \code{\link{subset.mid}}
+\code{\link[base]{labels}}, \code{\link{interpret}}, \code{\link{labels.midlist}}, \code{\link{subset.mid}}
 }

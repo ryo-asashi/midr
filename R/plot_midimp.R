@@ -10,7 +10,7 @@
 #' @param x,object a \code{"midimp"} object.
 #' @param type visualization style: \code{"barplot"} (default), \code{"dotchart"},
 #'   \code{"heatmap"} (when \code{by = "term"}), or \code{"boxplot"}.
-#' @param theme optional color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param terms optional character vector specifying which terms/variables to display.
 #' @param max.nterms maximum number of terms to display (ignored for \code{"heatmap"}).
 #' @param ... additional graphical parameters passed to \code{dualplot}.
@@ -80,7 +80,7 @@ autoplot.midimp <- function(object, ...) {
 #'
 #' @param x,object a \code{"midimps"} collection object.
 #' @param type visualization style: \code{"barplot"} (default), \code{"dotchart"}, or \code{"series"}.
-#' @param theme optional color theme name or \code{"colortheme"} object.
+#' @param theme a color theme name or an object coercible to \code{"colortheme"}. For details, see \code{colortheme::colortheme()}.
 #' @param terms optional character vector specifying which terms/variables to display.
 #' @param max.nterms maximum number of terms to display.
 #' @param labels optional numeric or character vector of model labels.
@@ -109,7 +109,7 @@ autoplot.midimp <- function(object, ...) {
 #' \code{plot()} returns \code{NULL} invisibly.
 #' \code{ggmid()} returns a \code{"ggplot"} object.
 #'
-#' @seealso \code{\link{eval_importance}}, \code{\link{plot.midimp}}, \code{\link{midlist}}
+#' @seealso \code{\link{eval_importance}}, \code{\link{midlist}}, \code{\link{plot.midimp}}
 #'
 #' @name plot.midimps
 #' @rdname plot.midimps

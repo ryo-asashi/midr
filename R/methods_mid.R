@@ -31,7 +31,7 @@
 #'
 #' \code{print.mids()} returns the original "mids" object invisibly.
 #'
-#' @seealso \code{\link{interpret}}, \code{\link{summary.mid}}
+#' @seealso \code{\link[base]{print}}, \code{\link{interpret}}, \code{\link{summary.mid}}
 #'
 #' @exportS3Method base::print
 #'
@@ -136,7 +136,7 @@ print.mids <- function(x, max.nmodels = 1L, ...) {
 #'
 #' \code{summary.mids()} returns the original "mids" object invisibly.
 #'
-#' @seealso \code{\link{interpret}}, \code{\link{print.mid}}
+#' @seealso \code{\link[base]{summary}}, \code{\link{interpret}}, \code{\link{print.mid}}
 #'
 #' @exportS3Method base::summary
 #'
@@ -246,7 +246,7 @@ summary.mids <- function(object, max.nmodels = 1L, ...) {
 #' \code{subset()} returns a \code{"mid"} (or \code{"mids"}) object containing only the selected component functions.
 #' \code{coef()} returns a named list containing the intercept (if included) and data frames of component effects (excluding \code{.density}) for each matched term.
 #'
-#' @seealso \code{\link{interpret}}, \code{\link{predict.mid}}
+#' @seealso \code{\link[base]{subset}}, \code{\link[stats]{coef}}, \code{\link{interpret}}
 #'
 #' @name subset.mid
 #' @rdname subset.mid
@@ -434,7 +434,7 @@ getCall.midrib <- function(object, ...) {
 #' @details
 #' These methods return the term labels stored in \code{object}, making it easy
 #' to pass subsets of term labels directly to \code{\link{plot.mid}()},
-#' \code{\link{ggmid}()}, or \code{\link{subset.mid}()}.
+#' \code{\link{subset.mid}()}, or \code{\link{predict.mid}()}.
 #' Filtering arguments (\code{require}, \code{remove}, \code{order}) can be
 #' combined to select specific main effects or interactions.
 #'
@@ -447,7 +447,7 @@ getCall.midrib <- function(object, ...) {
 #' @returns
 #' A character vector of matching term labels.
 #'
-#' @seealso \code{\link{labels.midlist}}, \code{\link{subset.mid}}
+#' @seealso \code{\link[base]{labels}}, \code{\link{interpret}}, \code{\link{labels.midlist}}, \code{\link{subset.mid}}
 #'
 #' @examples
 #' mid <- interpret(Ozone ~ (Wind + Temp + Solar.R)^2, data = airquality, lambda = 0.5)
