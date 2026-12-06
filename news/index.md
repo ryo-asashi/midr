@@ -30,6 +30,11 @@ and internal data structures.
   standard R modeling idioms, along with
   [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) methods
   for `"midimp"`, `"midbrk"`, and `"midcon"` objects.
+- Added
+  [`eval_sensitivity()`](https://ryo-asashi.github.io/midr/reference/eval_sensitivity.md)
+  and the `"midsen"` class with corresponding S3 methods for
+  calculating, summarizing, and visualizing the sensitivity indices and
+  correlation structure between model terms.
 
 #### Visualization & Color Themes
 
