@@ -128,7 +128,7 @@ eval_breakdown(mid, data = mtcars, rows = "Toyota Corolla", by = "variable")
 #> 3  cyl 0.1605
 eval_breakdown(mid, data = mtcars, rows = c("Toyota Corolla", "Mazda RX4", "Maserati Bora"))
 #> 
-#> Prediction Breakdowns by Term
+#> Prediction Breakdowns by Term (3 Predictions)
 #> 
 #> Intercept: 20.091, 20.091, 20.091
 #> 

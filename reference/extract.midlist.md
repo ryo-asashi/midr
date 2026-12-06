@@ -46,7 +46,7 @@ x[[i, exact = TRUE]]
 ## Details
 
 A "midlist" or "midrib" object stores multiple objects of the same
-single base class: "mid", "midimp", "midcon", or "midbrk".
+single base class: "mid", "midimp", "midcon", "midbrk", or "midsen".
 
 When extracting items using `[`, it returns a subsetted "midlist" or
 "midrib" object, preserving its collection class (e.g., "mids",

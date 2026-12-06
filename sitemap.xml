@@ -8,6 +8,7 @@
 <url><loc>https://ryo-asashi.github.io/midr/reference/eval_breakdown.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/eval_conditional.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/eval_importance.html</loc></url>
+<url><loc>https://ryo-asashi.github.io/midr/reference/eval_sensitivity.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/extract.midlist.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/get_yhat.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/index.html</loc></url>
@@ -30,6 +31,8 @@
 <url><loc>https://ryo-asashi.github.io/midr/reference/plot.midimp.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/plot.midimps.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/plot.mids.html</loc></url>
+<url><loc>https://ryo-asashi.github.io/midr/reference/plot.midsen.html</loc></url>
+<url><loc>https://ryo-asashi.github.io/midr/reference/plot.midsens.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/predict.mid.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/print.mid.html</loc></url>
 <url><loc>https://ryo-asashi.github.io/midr/reference/solve_ols.html</loc></url>

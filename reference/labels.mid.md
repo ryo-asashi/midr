@@ -2,8 +2,8 @@
 
 S3 methods for [`labels()`](https://rdrr.io/r/base/labels.html) to
 extract and optionally filter model term labels from a fitted `"mid"`
-object or post-hoc evaluation objects (`"midimp"`, `"midbrk"`,
-`"midcon"`).
+object or post-hoc evaluation objects (`"midimp"`, `"midcon"`,
+`"midbrk"`, or `"midsen"`).
 
 ## Usage
 
@@ -14,10 +14,13 @@ labels(object, require = NULL, remove = NULL, order = NULL, ...)
 # S3 method for class 'midimp'
 labels(object, require = NULL, remove = NULL, order = NULL, ...)
 
+# S3 method for class 'midcon'
+labels(object, require = NULL, remove = NULL, order = NULL, ...)
+
 # S3 method for class 'midbrk'
 labels(object, require = NULL, remove = NULL, order = NULL, ...)
 
-# S3 method for class 'midcon'
+# S3 method for class 'midsen'
 labels(object, require = NULL, remove = NULL, order = NULL, ...)
 ```
 
@@ -25,7 +28,7 @@ labels(object, require = NULL, remove = NULL, order = NULL, ...)
 
 - object:
 
-  a `"mid"`, `"midimp"`, `"midbrk"`, or `"midcon"` object.
+  a `"mid"`, `"midimp"`, `"midcon"`, `"midbrk"`, or `"midsen"` object.
 
 - require:
 

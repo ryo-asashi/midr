@@ -294,8 +294,9 @@ components.
   : Extract Submodels and Coefficients from MID Models
 - [`labels(`*`<mid>`*`)`](https://ryo-asashi.github.io/midr/reference/labels.mid.md)
   [`labels(`*`<midimp>`*`)`](https://ryo-asashi.github.io/midr/reference/labels.mid.md)
-  [`labels(`*`<midbrk>`*`)`](https://ryo-asashi.github.io/midr/reference/labels.mid.md)
   [`labels(`*`<midcon>`*`)`](https://ryo-asashi.github.io/midr/reference/labels.mid.md)
+  [`labels(`*`<midbrk>`*`)`](https://ryo-asashi.github.io/midr/reference/labels.mid.md)
+  [`labels(`*`<midsen>`*`)`](https://ryo-asashi.github.io/midr/reference/labels.mid.md)
   : Extract and Filter Term Labels
 - [`print(`*`<mid>`*`)`](https://ryo-asashi.github.io/midr/reference/print.mid.md)
   [`print(`*`<mids>`*`)`](https://ryo-asashi.github.io/midr/reference/print.mid.md)
@@ -303,8 +304,8 @@ components.
 
 ## Post-hoc Explanations
 
-Evaluate feature importance, local prediction breakdowns, and
-conditional expectations.
+Evaluate feature importance, local prediction breakdowns, conditional
+expectations, and sensitivity indices.
 
 ### Term and Variable Importance
 
@@ -328,7 +329,7 @@ conditional expectations.
   [`ggmid(`*`<midbrks>`*`)`](https://ryo-asashi.github.io/midr/reference/plot.midbrks.md)
   : Compare Prediction Breakdowns Across Models
 
-### Conditional Expectations (ICE)
+### Conditional Expectations
 
 - [`eval_conditional()`](https://ryo-asashi.github.io/midr/reference/eval_conditional.md)
   : Evaluate Conditional Expectations
@@ -338,6 +339,17 @@ conditional expectations.
 - [`plot(`*`<midcons>`*`)`](https://ryo-asashi.github.io/midr/reference/plot.midcons.md)
   [`ggmid(`*`<midcons>`*`)`](https://ryo-asashi.github.io/midr/reference/plot.midcons.md)
   : Compare Conditional Expectations Across Models
+
+### Sensitivity Indices
+
+- [`eval_sensitivity()`](https://ryo-asashi.github.io/midr/reference/eval_sensitivity.md)
+  : Evaluate Sensitivity Indices
+- [`plot(`*`<midsen>`*`)`](https://ryo-asashi.github.io/midr/reference/plot.midsen.md)
+  [`ggmid(`*`<midsen>`*`)`](https://ryo-asashi.github.io/midr/reference/plot.midsen.md)
+  : Plot Sensitivity Indices
+- [`plot(`*`<midsens>`*`)`](https://ryo-asashi.github.io/midr/reference/plot.midsens.md)
+  [`ggmid(`*`<midsens>`*`)`](https://ryo-asashi.github.io/midr/reference/plot.midsens.md)
+  : Compare Sensitivity Indices Across Models
 
 ## Collections
 

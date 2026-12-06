@@ -1,9 +1,9 @@
 # Combine MID Objects
 
 Combines multiple MID models ("mid") or their interpretation results
-("midimp", "midcon", "midbrk") into a unified collection object. This is
-useful for grouping models and their explanations together for seamless
-comparison, summary, and visualization.
+("midimp", "midcon", "midbrk", "midsen") into a unified collection
+object. This is useful for grouping models and their explanations
+together for seamless comparison, summary, and visualization.
 
 ## Usage
 
@@ -19,7 +19,7 @@ as.midlist(x)
 
   objects to be combined, possibly named. All inputs must inherit from
   exactly one of the supported base classes: "mid", "midimp", "midcon",
-  or "midbrk". Collection classes (e.g., "midrib"-"mids",
+  "midbrk", or "midsen". Collection classes (e.g., "midrib"-"mids",
   "midimps"-"midlist") are also accepted and will be flattened
   appropriately.
 
@@ -35,7 +35,7 @@ as.midlist(x)
 original object is returned as-is.
 
 `as.midlist()` returns a "midlist" object with a type-class "mids",
-"midimps", "midbrks", or "midcons".
+"midimps", "midbrks", "midcons", or "midsens".
 
 ## Details
 
