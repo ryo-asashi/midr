@@ -75,7 +75,7 @@ mid
 #> Interactions:
 #> 66 interaction terms
 #> 
-#> Uninterpreted Variation Ratio: 0.016248
+#> Uninterpreted Variation Ratio: 0.01711
 
 preds_rf <- predict(fit_rf, valid)$predictions
 preds_mid <- predict(mid, valid)
@@ -85,7 +85,7 @@ loss <- c(
 )
 loss
 #>    ranger_rmse surrogate_rmse 
-#>       3.351362       1.106667
+#>       3.351362       1.125557
 ```
 
 Component functions can be visualized using either base graphics
@@ -118,8 +118,9 @@ persp(mid, "lstat*dis", theta =135, theme = "azurerose")
 ## Post-Hoc Explanations
 
 **midr** provides unified `eval_*()` functions for global importance,
-local prediction breakdowns, and individual conditional expectations
-(ICE; Goldstein et al., 2015).
+variance-based sensitivity indices (HOFD; Chastaing et al., 2012; Il
+Idrissi et al., 2024), local prediction breakdowns, and individual
+conditional expectations (ICE; Goldstein et al., 2015).
 
 ### Term and Variable Importance
 
@@ -141,6 +142,26 @@ wrap_plots(
 ```
 
 <img src="man/figures/README-eval_importance-1.png" width="100%" />
+
+### Variance-Based Sensitivity (HOFD) ![lifecycle](https://lifecycle.r-lib.org/articles/figures/lifecycle-experimental.svg)
+
+`eval_sensitivity()` decomposes the surrogate’s output variance into
+structural and correlative contributions via Hierarchically Orthogonal
+Functional Decomposition (HOFD), accounting for feature dependence.
+
+``` r
+sen <- eval_sensitivity(mid, by = "variable")
+
+wrap_plots(
+  nrow = 1L,
+  ggmid(sen, legend = "bottomright") +
+    labs(subtitle = "Structural vs. Correlative"),
+  ggmid(sen, type = "heatmap", theme = "steps") +
+    labs(subtitle = "Correlation between Contributions")
+)
+```
+
+<img src="man/figures/README-eval_sensitivity-1.png" width="100%" />
 
 ### Prediction Breakdowns
 
@@ -251,3 +272,12 @@ from Black-Box Models by Maximum Interpretation Decomposition”.
 Plots of Individual Conditional Expectation”. *Journal of Computational
 and Graphical Statistics*, *24*(1), 44–65.
 <https://doi.org/10.1080/10618600.2014.907095>
+
+\[4\] Chastaing, G., Gamboa, F., & Prieur, C. (2012). “Generalized
+Hoeffding-Sobol decomposition for dependent variables - application to
+sensitivity analysis”. *Electronic Journal of Statistics*, *6*,
+2420–2448.
+
+\[5\] Il Idrissi, M., Bousquet, N., Gamboa, F., Iooss, B., & Loubes,
+J.-M. (2024). “Hoeffding decomposition of black-box models with
+dependent inputs”. <https://arxiv.org/abs/2310.06567>

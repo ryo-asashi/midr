@@ -8,6 +8,7 @@ A major refactoring release modernizing the API, visualization engine, and inter
 -   `eval_importance()` and `eval_breakdown()` now support `by = "variable"` to aggregate main effects and equally split interaction effects into variable-level attributions.
 -   `eval_breakdown()` now accepts multiple `rows` for `"mid"` objects, returning a `"midbrks"` collection for multi-observation comparison.
 -   Added `subset()` and `coef()` S3 methods for `"mid"` and `"mids"` objects to extract submodels and component effects using standard R modeling idioms, along with `as.data.frame()` methods for `"midimp"`, `"midbrk"`, and `"midcon"` objects.
+-   Added `eval_sensitivity()` and the `"midsen"` class with corresponding S3 methods for calculating, summarizing, and visualizing the sensitivity indices and correlation structure between model terms.
 
 ### Visualization & Color Themes
 

@@ -91,7 +91,7 @@ persp(mid, "lstat*dis", theta =135, theme = "azurerose")
 
 ## Post-Hoc Explanations
 
-**midr** provides unified `eval_*()` functions for global importance, local prediction breakdowns, and individual conditional expectations (ICE; Goldstein et al., 2015).
+**midr** provides unified `eval_*()` functions for global importance, variance-based sensitivity indices (HOFD; Chastaing et al., 2012; Il Idrissi et al., 2024), local prediction breakdowns, and individual conditional expectations (ICE; Goldstein et al., 2015).
 
 ### Term and Variable Importance
 
@@ -108,6 +108,22 @@ wrap_plots(
   ggmid(imp_var) +
     theme(legend.position = "none") +
     labs(subtitle = "Variable Importance")
+)
+```
+
+### Variance-Based Sensitivity (HOFD) ![lifecycle](https://lifecycle.r-lib.org/articles/figures/lifecycle-experimental.svg)
+
+`eval_sensitivity()` decomposes the surrogate's output variance into structural and correlative contributions via Hierarchically Orthogonal Functional Decomposition (HOFD), accounting for feature dependence.
+
+```{r eval_sensitivity, fig.asp = 0.45}
+sen <- eval_sensitivity(mid, by = "variable")
+
+wrap_plots(
+  nrow = 1L,
+  ggmid(sen, legend = "bottomright") +
+    labs(subtitle = "Structural vs. Correlative"),
+  ggmid(sen, type = "heatmap", theme = "steps") +
+    labs(subtitle = "Correlation between Contributions")
 )
 ```
 
@@ -196,3 +212,7 @@ wrap_plots(
 [2] Asashiba, R., Kozuma, R. & Iwasawa, H. (2025). "midr: Learning from Black-Box Models by Maximum Interpretation Decomposition". <https://arxiv.org/abs/2506.08338>
 
 [3] Goldstein, A., Kapelner, A., Bleich, J., & Pitkin, E. (2015). "Peeking Inside the Black Box: Visualizing Statistical Learning With Plots of Individual Conditional Expectation". *Journal of Computational and Graphical Statistics*, *24*(1), 44–65. <https://doi.org/10.1080/10618600.2014.907095>
+
+[4] Chastaing, G., Gamboa, F., & Prieur, C. (2012). "Generalized Hoeffding-Sobol decomposition for dependent variables - application to sensitivity analysis". *Electronic Journal of Statistics*, *6*, 2420–2448.
+
+[5] Il Idrissi, M., Bousquet, N., Gamboa, F., Iooss, B., & Loubes, J.-M. (2024). "Hoeffding decomposition of black-box models with dependent inputs". <https://arxiv.org/abs/2310.06567>
