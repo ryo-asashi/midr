@@ -10,7 +10,7 @@ midlist(...)
 as.midlist(x)
 }
 \arguments{
-\item{...}{objects to be combined, possibly named. All inputs must inherit from exactly one of the supported base classes: "mid", "midimp", "midcon", or "midbrk". Collection classes (e.g., "midrib"-"mids", "midimps"-"midlist") are also accepted and will be flattened appropriately.}
+\item{...}{objects to be combined, possibly named. All inputs must inherit from exactly one of the supported base classes: "mid", "midimp", "midcon", "midbrk", or "midsen". Collection classes (e.g., "midrib"-"mids", "midimps"-"midlist") are also accepted and will be flattened appropriately.}
 
 \item{x}{object to be coerced or tested.}
 }
@@ -18,10 +18,10 @@ as.midlist(x)
 \code{midlist()} returns a list-based collection object inheriting from "midlist" and the appropriate collection class (e.g., "midcons"-"midlist").
 If a single "midrib" object is provided, the original object is returned as-is.
 
-\code{as.midlist()} returns a "midlist" object with a type-class "mids", "midimps", "midbrks", or "midcons".
+\code{as.midlist()} returns a "midlist" object with a type-class "mids", "midimps", "midbrks", "midcons", or "midsens".
 }
 \description{
-Combines multiple MID models ("mid") or their interpretation results ("midimp", "midcon", "midbrk") into a unified collection object.
+Combines multiple MID models ("mid") or their interpretation results ("midimp", "midcon", "midbrk", "midsen") into a unified collection object.
 This is useful for grouping models and their explanations together for seamless comparison, summary, and visualization.
 }
 \details{

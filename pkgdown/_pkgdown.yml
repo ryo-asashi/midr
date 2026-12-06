@@ -84,7 +84,7 @@ reference:
   - print.mid
 
 - title: Post-hoc Explanations
-  desc: Evaluate feature importance, local prediction breakdowns, and conditional expectations.
+  desc: Evaluate feature importance, local prediction breakdowns, conditional expectations, and sensitivity indices.
 - subtitle: Term and Variable Importance
   contents:
   - eval_importance
@@ -95,11 +95,16 @@ reference:
   - eval_breakdown
   - plot.midbrk
   - plot.midbrks
-- subtitle: Conditional Expectations (ICE)
+- subtitle: Conditional Expectations
   contents:
   - eval_conditional
   - plot.midcon
   - plot.midcons
+- subtitle: Sensitivity Indices
+  contents:
+  - eval_sensitivity
+  - plot.midsen
+  - plot.midsens
 
 - title: Collections
   desc: Bundle and manage multiple MID models or evaluation results.

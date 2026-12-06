@@ -145,17 +145,16 @@ print.midbrk <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
 #' @exportS3Method base::print
 #'
 print.midbrks <- function(x, digits = max(3L, getOption("digits") - 2L), n = 20L, ...) {
-  objs <- as.list(x)
-  first <- objs[[1]]
+  first <- x[[1]]
   by <- capitalize(first$by %||% "term")
-  cat("\nPrediction Breakdowns by ", by, "\n", sep = "")
-  intercept <- vapply(objs, function(y) y$intercept, numeric(1L))
+  cat("\nPrediction Breakdowns by ", by, " (", add_s(length(x), "Prediction"), ")\n", sep = "")
+  intercept <- vapply(x, function(y) y$intercept, numeric(1L))
   cat("\nIntercept: ", examples(intercept, digits = digits), "\n", sep = "")
   if (!is.null(first$linear.predictor)) {
-    lp <- vapply(objs, function(y) y$linear.predictor, numeric(1L))
+    lp <- vapply(x, function(y) y$linear.predictor, numeric(1L))
     cat("\nLinear Predictor: ", examples(lp, digits = digits), "\n", sep = "")
   } else {
-    pred <- vapply(objs, function(y) y$prediction, numeric(1L))
+    pred <- vapply(x, function(y) y$prediction, numeric(1L))
     cat("\nPrediction: ", examples(pred, digits = digits), "\n", sep = "")
   }
   cat("\nBreakdown of Effects:\n")

@@ -3,20 +3,23 @@
 \name{labels.mid}
 \alias{labels.mid}
 \alias{labels.midimp}
-\alias{labels.midbrk}
 \alias{labels.midcon}
+\alias{labels.midbrk}
+\alias{labels.midsen}
 \title{Extract and Filter Term Labels}
 \usage{
 \method{labels}{mid}(object, require = NULL, remove = NULL, order = NULL, ...)
 
 \method{labels}{midimp}(object, require = NULL, remove = NULL, order = NULL, ...)
 
+\method{labels}{midcon}(object, require = NULL, remove = NULL, order = NULL, ...)
+
 \method{labels}{midbrk}(object, require = NULL, remove = NULL, order = NULL, ...)
 
-\method{labels}{midcon}(object, require = NULL, remove = NULL, order = NULL, ...)
+\method{labels}{midsen}(object, require = NULL, remove = NULL, order = NULL, ...)
 }
 \arguments{
-\item{object}{a \code{"mid"}, \code{"midimp"}, \code{"midbrk"}, or \code{"midcon"} object.}
+\item{object}{a \code{"mid"}, \code{"midimp"}, \code{"midcon"}, \code{"midbrk"}, or \code{"midsen"} object.}
 
 \item{require}{optional character vector of variable names; only terms involving at least one of these variables are retained.}
 
@@ -32,7 +35,7 @@ A character vector of matching term labels.
 \description{
 S3 methods for \code{\link[base]{labels}()} to extract and optionally filter
 model term labels from a fitted \code{"mid"} object or post-hoc evaluation
-objects (\code{"midimp"}, \code{"midbrk"}, \code{"midcon"}).
+objects (\code{"midimp"}, \code{"midcon"}, \code{"midbrk"}, or \code{"midsen"}).
 }
 \details{
 These methods return the term labels stored in \code{object}, making it easy

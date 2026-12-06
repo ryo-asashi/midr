@@ -197,12 +197,11 @@ print.midcon <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
 #' @exportS3Method base::print
 #'
 print.midcons <- function(x, digits = max(3L, getOption("digits") - 2L), ...) {
-  objs <- as.list(x)
-  first <- objs[[1L]]
+  first <- x[[1L]]
   n <- attr(first, "n", exact = TRUE) %||% nrow(first$observed)
   cat("\nConditional Expectations for '", first$variable, "' (",
-      add_s(length(objs), "Model"), ", ", add_s(n, "Observation"), ")\n", sep = "")
-  cat("\nModels: ", paste(labels(x), collapse = ", "), "\n", sep = "")
+      add_s(length(x), "Model"), ", ", add_s(n, "Observation"), ")\n", sep = "")
+  cat("\nModels: ", examples(labels(x), 6L), "\n", sep = "")
   cat("\nGrid Values: ", examples(first$values, digits = digits), "\n", sep = "")
   invisible(x)
 }

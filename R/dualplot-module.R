@@ -396,105 +396,6 @@ dualplot_options <- function(...) {
 }
 
 
-#' Monograph Visual Theme for ggplot2
-#'
-#' Returns a clean, publication-ready \strong{ggplot2} theme featuring a white
-#' background, crisp dark border, optional grid lines, and serif typography.
-#'
-#' @param grid.type character string specifying which grid lines to display:
-#'   one of \code{"none"} (default), \code{"x"}, \code{"y"}, or \code{"xy"}.
-#' @param base_size base font size in pts (default \code{11}).
-#' @param base_family base font family (default \code{"serif"}).
-#' @param base_line_size base size for line elements.
-#' @param base_rect_size base size for rectangle elements.
-#' @param ... additional arguments passed to \code{ggplot2::theme_light()}.
-#'
-#' @return A \code{ggplot2} \code{theme} object.
-#' @seealso \code{\link{par_monograph}}
-#' @examples
-#' if (requireNamespace("ggplot2", quietly = TRUE)) {
-#'   ggplot2::ggplot(cars, ggplot2::aes(speed, dist)) +
-#'     ggplot2::geom_point(size = 2) +
-#'     ggplot2::labs(title = "cars") +
-#'     theme_monograph(grid.type = "xy")
-#' }
-#' if (requireNamespace("ggplot2", quietly = TRUE)) {
-#'   ggplot2::ggplot(iris, ggplot2::aes(Petal.Length, Species)) +
-#'     ggplot2::geom_boxplot() +
-#'     ggplot2::labs(title = "iris") +
-#'     theme_monograph(grid.type = "x")
-#' }
-#' @export
-#'
-theme_monograph <- function(
-    grid.type = c("none", "x", "y", "xy"),
-    base_size = 11,
-    base_family = "serif",
-    base_line_size = base_size / 22,
-    base_rect_size = base_size / 22,
-    ...
-) {
-  check_ggplot2()
-  grid.type <- match.arg(grid.type)
-  grid_x <- grid.type %in% c("x", "xy")
-  grid_y <- grid.type %in% c("y", "xy")
-
-  e1 <- ggplot2::theme_light(
-    base_size = base_size,
-    base_family = base_family,
-    base_line_size = base_line_size,
-    base_rect_size = base_rect_size,
-    ...
-  )
-  e2 <- ggplot2::theme(
-    axis.line = ggplot2::element_blank(),
-    panel.border = ggplot2::element_rect(
-      fill = NA,
-      colour = "gray5",
-      linewidth = ggplot2::rel(0.5)
-    ),
-    panel.grid.major.x = if (!grid_x) ggplot2::element_blank() else NULL,
-    panel.grid.minor.x = if (!grid_x) ggplot2::element_blank() else NULL,
-    panel.grid.major.y = if (!grid_y) ggplot2::element_blank() else NULL,
-    panel.grid.minor.y = if (!grid_y) ggplot2::element_blank() else NULL
-  )
-  e1 + e2
-}
-
-
-#' Monograph Graphical Parameters for Base Graphics
-#'
-#' Wraps \code{\link[graphics]{par}()} to apply a clean, publication-ready base
-#' graphics aesthetic matching \code{\link{theme_monograph}()}.
-#'
-#' @param ... graphical parameters in \code{name = value} form passed to
-#'   \code{\link[graphics]{par}()} to override the monograph defaults.
-#'
-#' @return Invisibly returns a named list of the previous values of the modified
-#'   graphical parameters.
-#' @seealso \code{\link{theme_monograph}}
-#' @examples
-#' old_par <- par_monograph()
-#' plot(cars, main = "cars")
-#' boxplot(Petal.Length ~ Species, iris, horizontal = TRUE, main = "iris")
-#' par(old_par)
-#' @export
-#'
-par_monograph <- function(...) {
-  dots <- list(...)
-  dots <- dots[names(dots) %in% names(graphics::par(no.readonly = TRUE))]
-  defaults <- list(
-    bg = "white", bty = "o", mar = c(4.1, 4.1, 2.1, 1.1), family = "serif",
-    font = 1L, font.axis = 1L, font.lab = 1L, font.main = 1L, font.sub = 1L,
-    col = "black", col.axis = "black", col.lab = "black", col.main = "black",
-    col.sub = "black", cex = 1, cex.axis = 1, cex.lab = 1, cex.main = 1.2,
-    cex.sub = 0.9, las = 0L, lty = "solid", lwd = 1, pch = 16L
-  )
-  args <- utils::modifyList(defaults, dots)
-  do.call(graphics::par, args)
-}
-
-
 # R/dualplot_aesthetics.R
 
 dict_to_base_params <- c(
@@ -668,6 +569,14 @@ normalize_legend_pos <- function(legend) {
   .valid_pos <- c("topright", "topleft", "bottomright", "bottomleft",
                   "top", "bottom", "left", "right", "none")
   match.arg(as.character(legend)[1L], .valid_pos)
+}
+
+
+map_theme_colors <- function(values, theme, middle = 0) {
+  if (is.factor(values)) {
+    values <- droplevels(values)
+  }
+  colortheme::map_to_colors(values, theme = theme, middle = middle)
 }
 
 
@@ -891,7 +800,7 @@ draw_bars_base <- function(
     } else {
       as.vector(to - from)
     }
-    theme_cols <- colortheme::map_to_colors(cval, theme = ct, middle = middle)
+    theme_cols <- map_theme_colors(cval, theme = ct, middle = middle)
   }
 
   if (type == "bar") {
@@ -1035,7 +944,7 @@ draw_lines_base <- function(
   cval <- NULL
   if (!is.null(theme)) {
     cval <- theme.values %||% factor(g_names, levels = g_names)
-    theme_cols <- colortheme::map_to_colors(cval, theme = theme)
+    theme_cols <- map_theme_colors(cval, theme = theme)
   }
 
   if (has_base_legend(cval, theme, legend)) {
@@ -1102,7 +1011,7 @@ draw_points_base <- function(
 ) {
   theme_cols <- NULL
   if (!is.null(theme) && !is.null(theme.values)) {
-    theme_cols <- colortheme::map_to_colors(theme.values, theme = theme, middle = middle)
+    theme_cols <- map_theme_colors(theme.values, theme = theme, middle = middle)
   }
 
   if (overlay) {
@@ -1325,7 +1234,7 @@ draw_boxes_base <- function(
     mai <- adjust_legend_margin(legend, mai)
   }
   graphics::par(mai = mai, las = if (horizontal) 1L else graphics::par("las"))
-  theme_cols <- if (!is.null(theme)) colortheme::map_to_colors(cval, theme = theme) else NULL
+  theme_cols <- if (!is.null(theme)) map_theme_colors(cval, theme = theme) else NULL
 
   defaults <- list(
     x = x, fill = theme_cols %||% NA, col = "black", pch = 16L,
@@ -1936,5 +1845,104 @@ draw_boxes_gg <- function(
     legend.on = if (use_theme) "fill" else character(0L),
     legend.title = legend.title
   )
+}
+
+
+#' Monograph Visual Theme for ggplot2
+#'
+#' Returns a clean, publication-ready \strong{ggplot2} theme featuring a white
+#' background, crisp dark border, optional grid lines, and serif typography.
+#'
+#' @param grid.type character string specifying which grid lines to display:
+#'   one of \code{"none"} (default), \code{"x"}, \code{"y"}, or \code{"xy"}.
+#' @param base_size base font size in pts (default \code{11}).
+#' @param base_family base font family (default \code{"serif"}).
+#' @param base_line_size base size for line elements.
+#' @param base_rect_size base size for rectangle elements.
+#' @param ... additional arguments passed to \code{ggplot2::theme_light()}.
+#'
+#' @return A \code{ggplot2} \code{theme} object.
+#' @seealso \code{\link{par_monograph}}
+#' @examples
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
+#'   ggplot2::ggplot(cars, ggplot2::aes(speed, dist)) +
+#'     ggplot2::geom_point(size = 2) +
+#'     ggplot2::labs(title = "cars") +
+#'     theme_monograph(grid.type = "xy")
+#' }
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
+#'   ggplot2::ggplot(iris, ggplot2::aes(Petal.Length, Species)) +
+#'     ggplot2::geom_boxplot() +
+#'     ggplot2::labs(title = "iris") +
+#'     theme_monograph(grid.type = "x")
+#' }
+#' @export
+#'
+theme_monograph <- function(
+    grid.type = c("none", "x", "y", "xy"),
+    base_size = 11,
+    base_family = "serif",
+    base_line_size = base_size / 22,
+    base_rect_size = base_size / 22,
+    ...
+) {
+  check_ggplot2()
+  grid.type <- match.arg(grid.type)
+  grid_x <- grid.type %in% c("x", "xy")
+  grid_y <- grid.type %in% c("y", "xy")
+
+  e1 <- ggplot2::theme_light(
+    base_size = base_size,
+    base_family = base_family,
+    base_line_size = base_line_size,
+    base_rect_size = base_rect_size,
+    ...
+  )
+  e2 <- ggplot2::theme(
+    axis.line = ggplot2::element_blank(),
+    panel.border = ggplot2::element_rect(
+      fill = NA,
+      colour = "gray5",
+      linewidth = ggplot2::rel(0.5)
+    ),
+    panel.grid.major.x = if (!grid_x) ggplot2::element_blank() else NULL,
+    panel.grid.minor.x = if (!grid_x) ggplot2::element_blank() else NULL,
+    panel.grid.major.y = if (!grid_y) ggplot2::element_blank() else NULL,
+    panel.grid.minor.y = if (!grid_y) ggplot2::element_blank() else NULL
+  )
+  e1 + e2
+}
+
+
+#' Monograph Graphical Parameters for Base Graphics
+#'
+#' Wraps \code{\link[graphics]{par}()} to apply a clean, publication-ready base
+#' graphics aesthetic matching \code{\link{theme_monograph}()}.
+#'
+#' @param ... graphical parameters in \code{name = value} form passed to
+#'   \code{\link[graphics]{par}()} to override the monograph defaults.
+#'
+#' @return Invisibly returns a named list of the previous values of the modified
+#'   graphical parameters.
+#' @seealso \code{\link{theme_monograph}}
+#' @examples
+#' old_par <- par_monograph()
+#' plot(cars, main = "cars")
+#' boxplot(Petal.Length ~ Species, iris, horizontal = TRUE, main = "iris")
+#' par(old_par)
+#' @export
+#'
+par_monograph <- function(...) {
+  dots <- list(...)
+  dots <- dots[names(dots) %in% names(graphics::par(no.readonly = TRUE))]
+  defaults <- list(
+    bg = "white", bty = "o", mar = c(4.1, 4.1, 2.1, 1.1), family = "serif",
+    font = 1L, font.axis = 1L, font.lab = 1L, font.main = 1L, font.sub = 1L,
+    col = "black", col.axis = "black", col.lab = "black", col.main = "black",
+    col.sub = "black", cex = 1, cex.axis = 1, cex.lab = 1, cex.main = 1.2,
+    cex.sub = 0.9, las = 0L, lty = "solid", lwd = 1, pch = 16L
+  )
+  args <- utils::modifyList(defaults, dots)
+  do.call(graphics::par, args)
 }
 

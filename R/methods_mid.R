@@ -429,7 +429,7 @@ getCall.midrib <- function(object, ...) {
 #' @description
 #' S3 methods for \code{\link[base]{labels}()} to extract and optionally filter
 #' model term labels from a fitted \code{"mid"} object or post-hoc evaluation
-#' objects (\code{"midimp"}, \code{"midbrk"}, \code{"midcon"}).
+#' objects (\code{"midimp"}, \code{"midcon"}, \code{"midbrk"}, or \code{"midsen"}).
 #'
 #' @details
 #' These methods return the term labels stored in \code{object}, making it easy
@@ -438,7 +438,7 @@ getCall.midrib <- function(object, ...) {
 #' Filtering arguments (\code{require}, \code{remove}, \code{order}) can be
 #' combined to select specific main effects or interactions.
 #'
-#' @param object a \code{"mid"}, \code{"midimp"}, \code{"midbrk"}, or \code{"midcon"} object.
+#' @param object a \code{"mid"}, \code{"midimp"}, \code{"midcon"}, \code{"midbrk"}, or \code{"midsen"} object.
 #' @param require optional character vector of variable names; only terms involving at least one of these variables are retained.
 #' @param remove optional character vector of variable names; terms involving any of these variables are excluded.
 #' @param order optional integer vector specifying term orders to keep (e.g., \code{1L} for main effects only, \code{2L} for interactions only).
@@ -476,12 +476,17 @@ labels.midimp <- labels.mid
 
 #' @rdname labels.mid
 #' @exportS3Method base::labels
+labels.midcon <- labels.mid
+
+
+#' @rdname labels.mid
+#' @exportS3Method base::labels
 labels.midbrk <- labels.mid
 
 
 #' @rdname labels.mid
 #' @exportS3Method base::labels
-labels.midcon <- labels.mid
+labels.midsen <- labels.mid
 
 
 resolve_terms_arg <- function(x, terms, env = parent.frame()) {

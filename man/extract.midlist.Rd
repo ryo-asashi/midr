@@ -31,7 +31,7 @@
 S3 methods to extract parts of a "midlist" or "midrib" collection object.
 }
 \details{
-A "midlist" or "midrib" object stores multiple objects of the same single base class: "mid", "midimp", "midcon", or "midbrk".
+A "midlist" or "midrib" object stores multiple objects of the same single base class: "mid", "midimp", "midcon", "midbrk", or "midsen".
 
 When extracting items using \code{[}, it returns a subsetted "midlist" or "midrib" object, preserving its collection class (e.g., "mids", "midimps") by default (\code{drop = FALSE}).
 If \code{drop = TRUE} and a single base object is extracted (\code{length(i) == 1L}), the object is simplified to a single base object (e.g., "mid", "midimp").

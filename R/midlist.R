@@ -1,11 +1,11 @@
 # R/midlist.R
 
-.midlist_classes <- c("mid", "midimp", "midcon", "midbrk")
+.midlist_classes <- c("mid", "midimp", "midcon", "midbrk", "midsen")
 
 #' Combine MID Objects
 #'
 #' @description
-#' Combines multiple MID models ("mid") or their interpretation results ("midimp", "midcon", "midbrk") into a unified collection object.
+#' Combines multiple MID models ("mid") or their interpretation results ("midimp", "midcon", "midbrk", "midsen") into a unified collection object.
 #' This is useful for grouping models and their explanations together for seamless comparison, summary, and visualization.
 #'
 #' @details
@@ -16,7 +16,7 @@
 #' If a single "midrib" object is provided, it is returned as-is, preserving its optimized struct-of-arrays format.
 #' However, if a "midrib" object is combined with other objects via \code{...}, it is automatically coerced into a pure list (array of structures) to ensure structural consistency before concatenation.
 #'
-#' @param ... objects to be combined, possibly named. All inputs must inherit from exactly one of the supported base classes: "mid", "midimp", "midcon", or "midbrk". Collection classes (e.g., "midrib"-"mids", "midimps"-"midlist") are also accepted and will be flattened appropriately.
+#' @param ... objects to be combined, possibly named. All inputs must inherit from exactly one of the supported base classes: "mid", "midimp", "midcon", "midbrk", or "midsen". Collection classes (e.g., "midrib"-"mids", "midimps"-"midlist") are also accepted and will be flattened appropriately.
 #'
 #' @examples
 #' # Fit models using the built-in anscombe dataset
@@ -42,7 +42,7 @@
 #' \code{midlist()} returns a list-based collection object inheriting from "midlist" and the appropriate collection class (e.g., "midcons"-"midlist").
 #' If a single "midrib" object is provided, the original object is returned as-is.
 #'
-#' \code{as.midlist()} returns a "midlist" object with a type-class "mids", "midimps", "midbrks", or "midcons".
+#' \code{as.midlist()} returns a "midlist" object with a type-class "mids", "midimps", "midbrks", "midcons", or "midsens".
 #'
 #' @seealso \code{\link{extract.midlist}}, \code{\link{labels.midlist}}
 #'
@@ -206,7 +206,7 @@ UseMethod("labels<-")
 #' S3 methods to extract parts of a "midlist" or "midrib" collection object.
 #'
 #' @details
-#' A "midlist" or "midrib" object stores multiple objects of the same single base class: "mid", "midimp", "midcon", or "midbrk".
+#' A "midlist" or "midrib" object stores multiple objects of the same single base class: "mid", "midimp", "midcon", "midbrk", or "midsen".
 #'
 #' When extracting items using \code{[}, it returns a subsetted "midlist" or "midrib" object, preserving its collection class (e.g., "mids", "midimps") by default (\code{drop = FALSE}).
 #' If \code{drop = TRUE} and a single base object is extracted (\code{length(i) == 1L}), the object is simplified to a single base object (e.g., "mid", "midimp").
