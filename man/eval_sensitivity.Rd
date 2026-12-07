@@ -60,8 +60,7 @@ non-orthogonality (\code{hierarchical}) contributions.
 }
 \details{
 For component evaluations \eqn{g_J(\mathbf{x}_J)} obtained via
-\code{predict(object, data, type = "terms")}, the covariance matrix
-\eqn{\Sigma} yields the variance decomposition:
+\code{predict(object, data, type = "terms")}, the covariance matrix yields the variance decomposition:
 
 \deqn{S_J^{\text{structural}} = \mathrm{Var}(g_J) / \mathrm{Var}(g),}
 \deqn{S_J^{\text{correlative}} = \sum_{J' \in \mathcal{U}_J} \mathrm{Cov}(g_J, g_{J'}) / \mathrm{Var}(g),}
