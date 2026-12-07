@@ -59,7 +59,7 @@ img {
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.7.0" id="midr-070">midr 0.7.0<a class="anchor" aria-label="anchor" href="#midr-070"></a></h2>
-<p>A major refactoring release modernizing the API, visualization engine, and internal data structures.</p>
+<p>A minor refactoring release modernizing the API, visualization engine, and internal data structures.</p>
 <div class="section level4">
 <h4 id="new-features--api-modernization-0-7-0">New Features &amp; API Modernization<a class="anchor" aria-label="anchor" href="#new-features--api-modernization-0-7-0"></a></h4>
 <ul><li>Adopted a consistent snake_case naming convention across the package and converted post-hoc interpretation tools into S3 generics: <code><a href="../reference/eval_importance.html">eval_importance()</a></code>, <code><a href="../reference/eval_breakdown.html">eval_breakdown()</a></code>, <code><a href="../reference/eval_conditional.html">eval_conditional()</a></code>, <code><a href="../reference/get_yhat.html">get_yhat()</a></code>, <code><a href="../reference/make_encoder.html">make_encoder()</a></code>, <code><a href="../reference/make_link.html">make_link()</a></code>, and so on.</li>
@@ -68,12 +68,13 @@ img {
 <li>
 <code><a href="../reference/eval_breakdown.html">eval_breakdown()</a></code> now accepts multiple <code>rows</code> for <code>"mid"</code> objects, returning a <code>"midbrks"</code> collection for multi-observation comparison.</li>
 <li>Added <code><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset()</a></code> and <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> S3 methods for <code>"mid"</code> and <code>"mids"</code> objects to extract submodels and component effects using standard R modeling idioms, along with <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> methods for <code>"midimp"</code>, <code>"midbrk"</code>, and <code>"midcon"</code> objects.</li>
-<li>Added <code><a href="../reference/eval_sensitivity.html">eval_sensitivity()</a></code> and the <code>"midsen"</code> class with corresponding S3 methods for calculating, summarizing, and visualizing the sensitivity indices and correlation structure between model terms.</li>
+<li>Introduced a consistent terms handling. The following three types of objects can now be used interchangeably: (1) a character string of term labels, (2) formula, (3) <code>"terms"</code> object.</li>
+<li>[<strong>Experimental</strong>] Added <code><a href="../reference/eval_sensitivity.html">eval_sensitivity()</a></code> and the <code>"midsen"</code> class with corresponding S3 methods for calculating, summarizing, and visualizing the sensitivity indices and correlation structure between model terms.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="visualization--color-themes-0-7-0">Visualization &amp; Color Themes<a class="anchor" aria-label="anchor" href="#visualization--color-themes-0-7-0"></a></h4>
-<ul><li>Unified <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code><a href="../reference/plot.mid.html">ggmid()</a></code>, and <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> across <code>"mid"</code>, <code>"midimp"</code>, <code>"midbrk"</code>, <code>"midcon"</code>, and their collection classes onto a dual-backend (<code>graphics</code> / <code>ggplot2</code>) rendering engine with consistent behavior and <code><a href="../reference/theme_monograph.html">theme_monograph()</a></code> / <code><a href="../reference/par_monograph.html">par_monograph()</a></code> styling.</li>
-<li>Replaced the legacy <code>color.theme()</code> utilities with the internalized <code>colortheme</code> engine (<code>colortheme()</code>, <code>colorthemes()</code>, <code>register_colortheme()</code>, <code>map_to_colors()</code>, <code>scale_color_theme()</code>, <code>scale_fill_theme()</code>, <code>as_palette()</code>, <code>as_ramp()</code>; unexported).</li>
+<ul><li>Unified <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code><a href="../reference/plot.mid.html">ggmid()</a></code>, and <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> across <code>"mid"</code>, <code>"midimp"</code>, <code>"midcon"</code>, <code>"midbrk"</code>, <code>"midsen"</code> and their collection classes onto a dual-backend (<code>graphics</code> / <code>ggplot2</code>) rendering engine with consistent behavior and <code><a href="../reference/theme_monograph.html">theme_monograph()</a></code> / <code><a href="../reference/par_monograph.html">par_monograph()</a></code> styling.</li>
+<li>Replaced the legacy <code>color.theme()</code> utilities with the <strong>colortheme</strong> package, separated from <strong>midr</strong> and released on CRAN.</li>
 <li>
 <code><a href="../reference/midr_options.html">midr_options()</a></code> now provides a single interface for package verbosity, solver hooks, plotting backend (<code>engine</code>, <code>gg.theme</code>), and default color themes (<code>sequential</code>, <code>diverging</code>, <code>qualitative</code>).</li>
 </ul></div>
@@ -83,7 +84,7 @@ img {
 </ul></div>
 <div class="section level4">
 <h4 id="deprecated--removed-0-7-0">Deprecated &amp; Removed<a class="anchor" aria-label="anchor" href="#deprecated--removed-0-7-0"></a></h4>
-<ul><li>Legacy dot-case functions (including <code><a href="../reference/midr-deprecated.html">mid.importance()</a></code>, <code><a href="../reference/midr-deprecated.html">mid.breakdown()</a></code>, <code><a href="../reference/midr-deprecated.html">mid.conditional()</a></code>, <code>get.yhat()</code>, <code>color.theme()</code>, <code>weighted.loss()</code>, <code>mid.terms()</code>, <code>mid.effect()</code>, and <code><a href="../reference/midr-deprecated.html">mid.plots()</a></code>) are deprecated or superseded by their snake_case, <code>eval_*()</code>, <code><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset()</a></code>, and <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> counterparts.</li>
+<ul><li>Legacy functions (including all dot-case functions like <code><a href="../reference/midr-deprecated.html">mid.importance()</a></code>, <code><a href="../reference/midr-deprecated.html">mid.breakdown()</a></code>, <code><a href="../reference/midr-deprecated.html">mid.conditional()</a></code>, <code><a href="../reference/midr-deprecated.html">par.midr()</a></code>, and <code><a href="../reference/midr-deprecated.html">mid.plots()</a></code>) are deprecated or superseded by their snake_case, <code>eval_*()</code> and renamed counterparts.</li>
 </ul></div>
 </div>
     <div class="section level2">

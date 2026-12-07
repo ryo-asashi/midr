@@ -2,7 +2,7 @@
 
 ## midr 0.7.0
 
-A major refactoring release modernizing the API, visualization engine,
+A minor refactoring release modernizing the API, visualization engine,
 and internal data structures.
 
 #### New Features & API Modernization
@@ -30,7 +30,10 @@ and internal data structures.
   standard R modeling idioms, along with
   [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) methods
   for `"midimp"`, `"midbrk"`, and `"midcon"` objects.
-- Added
+- Introduced a consistent terms handling. The following three types of
+  objects can now be used interchangeably: (1) a character string of
+  term labels, (2) formula, (3) `"terms"` object.
+- \[**Experimental**\] Added
   [`eval_sensitivity()`](https://ryo-asashi.github.io/midr/reference/eval_sensitivity.md)
   and the `"midsen"` class with corresponding S3 methods for
   calculating, summarizing, and visualizing the sensitivity indices and
@@ -42,17 +45,15 @@ and internal data structures.
   [`ggmid()`](https://ryo-asashi.github.io/midr/reference/plot.mid.md),
   and
   [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
-  across `"mid"`, `"midimp"`, `"midbrk"`, `"midcon"`, and their
-  collection classes onto a dual-backend (`graphics` / `ggplot2`)
+  across `"mid"`, `"midimp"`, `"midcon"`, `"midbrk"`, `"midsen"` and
+  their collection classes onto a dual-backend (`graphics` / `ggplot2`)
   rendering engine with consistent behavior and
   [`theme_monograph()`](https://ryo-asashi.github.io/midr/reference/theme_monograph.md)
   /
   [`par_monograph()`](https://ryo-asashi.github.io/midr/reference/par_monograph.md)
   styling.
-- Replaced the legacy `color.theme()` utilities with the internalized
-  `colortheme` engine (`colortheme()`, `colorthemes()`,
-  `register_colortheme()`, `map_to_colors()`, `scale_color_theme()`,
-  `scale_fill_theme()`, `as_palette()`, `as_ramp()`; unexported).
+- Replaced the legacy `color.theme()` utilities with the **colortheme**
+  package, separated from **midr** and released on CRAN.
 - [`midr_options()`](https://ryo-asashi.github.io/midr/reference/midr_options.md)
   now provides a single interface for package verbosity, solver hooks,
   plotting backend (`engine`, `gg.theme`), and default color themes
@@ -64,16 +65,15 @@ and internal data structures.
 
 #### Deprecated & Removed
 
-- Legacy dot-case functions (including
+- Legacy functions (including all dot-case functions like
   [`mid.importance()`](https://ryo-asashi.github.io/midr/reference/midr-deprecated.md),
   [`mid.breakdown()`](https://ryo-asashi.github.io/midr/reference/midr-deprecated.md),
   [`mid.conditional()`](https://ryo-asashi.github.io/midr/reference/midr-deprecated.md),
-  `get.yhat()`, `color.theme()`, `weighted.loss()`, `mid.terms()`,
-  `mid.effect()`, and
+  [`par.midr()`](https://ryo-asashi.github.io/midr/reference/midr-deprecated.md),
+  and
   [`mid.plots()`](https://ryo-asashi.github.io/midr/reference/midr-deprecated.md))
-  are deprecated or superseded by their snake_case, `eval_*()`,
-  [`subset()`](https://rdrr.io/r/base/subset.html), and
-  [`coef()`](https://rdrr.io/r/stats/coef.html) counterparts.
+  are deprecated or superseded by their snake_case, `eval_*()` and
+  renamed counterparts.
 
 ## midr 0.6.2.900
 
