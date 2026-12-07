@@ -77,8 +77,8 @@ collection of class `c("midsens", "midlist")`.
 ## Details
 
 For component evaluations \\g_J(\mathbf{x}\_J)\\ obtained via
-`predict(object, data, type = "terms")`, the covariance matrix
-\\\Sigma\\ yields the variance decomposition:
+`predict(object, data, type = "terms")`, the covariance matrix yields
+the variance decomposition:
 
 \$\$S_J^{\text{structural}} = \mathrm{Var}(g_J) / \mathrm{Var}(g),\$\$
 \$\$S_J^{\text{correlative}} = \sum\_{J' \in \mathcal{U}\_J}
